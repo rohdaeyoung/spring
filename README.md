@@ -32,6 +32,7 @@
 | 10주차 | [페이징 · 검색 · 댓글](#10주차-수업-내용) | [내가 쓴 글 페이징 · 작성자 검색](#10주차-과제) |
 | 11주차 | [모집글 · 파일 업로드 · 신청 바구니 · 트랜잭션](#11주차-수업-내용) | [신청 취소 · 삭제 정리](#11주차-과제) |
 | 12주차 | [WebSocket 실시간 알림 (남은 자리 · 개인 알림)](#12주차-수업-내용) | [취소 실시간 · 댓글 알림](#12주차-과제) |
+| 13주차 | [동시성 제어 + 선착순 신청 (잠금 · UNIQUE)](#13주차-수업-내용) | [잠그는 순서 (교착 상태 없애기)](#13주차-과제) |
 
 ---
 
@@ -7352,3 +7353,558 @@ insert into comments (member_id,content,created_at,post_id) values (?,?,?,?)   �
 
 이 과제로 확인한 것은 **수업에서 만든 메시지 · 리스너 · 화면은 그대로 두고 "이벤트를 던지는 줄"만 더하면 실시간 기능이 늘어난다는 점**,
 그리고 **`@TransactionalEventListener` 는 트랜잭션이 있어야만 움직이므로, 이벤트를 던지는 메서드에 `@Transactional` 이 있는지 꼭 확인해야 한다는 점**이다.
+
+---
+
+# 13주차 수업 내용
+
+13주차는 **지금까지 "혼자 눌러서" 테스트한 신청기를 "30명이 같은 순간" 누르게 해 보는 것**이 목표다.
+혼자 누르면 완벽했던 신청이 동시에 몰리면 **정원 초과 · 숫자 불일치 · 500 · 중복 신청**으로 고장 난다.
+원인(**경쟁 상태**)을 실험으로 확인하고, **비관적 잠금(`FOR UPDATE`)** 으로 정원을, **UNIQUE 제약**으로 중복을 막는다.
+
+| 주차 | 신청기에 더해지는 것 |
+| ---- | -------------------- |
+| 11주차 | 모집글 + 포스터 + 신청 바구니 + 신청 확정 (`@Transactional`) |
+| 12주차 | 남은 자리 실시간 + 신청 알림 (커밋 뒤에 보내기) |
+| **13주차 (오늘)** | **30명이 동시에 와도 정원 · 중복을 지킨다 (동시성)** |
+
+## 1. 웹 트렌드 — 선착순 서비스와 동시성 문제
+
+### 선착순 서비스
+
+**정해진 시각에 한꺼번에 몰린다.** (티켓팅 · 수강신청은 열리는 순간 수만 명, 한정판 · 쿠폰은 재고보다 훨씬 많은 사람)
+서버는 같은 순간 들어온 요청을 **동시에** 처리한다 — 요청마다 **일꾼(스레드)이 하나씩**, Tomcat 기본 **최대 200개**.
+
+| 서비스 | 한정된 것 | 지켜야 할 것 |
+| ------ | --------- | ------------ |
+| 티켓팅 | 좌석 | 한 좌석에 한 사람 |
+| 수강신청 | 정원 | 정원 초과 금지, 같은 과목 두 번 금지 |
+| 한정판 · 쿠폰 | 재고 · 수량 | 재고보다 많이 팔지 않기 |
+| **우리 신청기 (오늘)** | **모집 정원** | **정원 초과 금지, 중복 신청 금지** |
+
+### 동시성 문제
+
+**혼자 누르면 정상, 여럿이 동시에 누르면 고장**이다. (재고 1개에 주문 2개, 한 번 결제했는데 두 번 처리)
+**테스트에서 잘 안 보이는 버그**라서, 실제 서비스를 생각하면 동시성 테스트가 필요하다.
+
+| 구분 | 혼자 누르기 (지금까지) | 동시에 30명 (오늘) |
+| ---- | ---------------------- | ------------------ |
+| 정원 검사 | 통과 | 여럿이 동시에 통과 |
+| 신청 인원 숫자 | 정확 | 실제 신청과 다름 |
+| 중복 신청 검사 | "이미 신청" | 같은 사람이 여러 번 |
+| 도구 | 브라우저 | 제공 실험 화면, Postman |
+
+### 몰리는 요청을 다루는 방법
+
+규모에 따라 도구가 달라진다. 오늘은 가장 기본인 **DB 잠금 + DB 제약** — 서버 한 대 · DB 하나면 이것으로 충분하고, 큰 서비스도 맨 안쪽은 결국 이것이다.
+
+| 방법 | 하는 일 | 어울리는 곳 |
+| ---- | ------- | ----------- |
+| **DB 잠금 (오늘)** | 같은 줄을 한 명씩 차례로 고치게 한다 | 대부분의 서비스 |
+| **DB 제약 (오늘)** | UNIQUE 로 같은 줄이 두 번 못 들어가게 | 중복 방지 (항상) |
+| 조건부 UPDATE | `SET 인원 = 인원 + 1 WHERE 인원 < 정원` 한 문장 | 숫자 하나만 바꿀 때 |
+| 분산 잠금 (Redis 등) | 여러 서버가 함께 쓰는 잠금 | 서버 여러 대 |
+| 대기열 (가상 대기실) | 들어오는 사람 수 자체를 줄 세운다 | 티켓팅 같은 초대형 |
+
+## 2. 오늘의 실습 순서
+
+```
+단계 0          단계 1            단계 2              단계 3                단계 4
+제공 코드 →  신청 API      →  30명 동시 신청  →  비관적 잠금        →  UNIQUE 제약
+테스트 SQL    (Postman 한 번)   ⚠ 정원 초과 · 500     (FOR UPDATE)          (중복 막기)
+                               · 중복                → 정원 정확            → 중복 409
+```
+
+| 파일 | 오늘 | 단계 |
+| ---- | ---- | ---- |
+| `EnrollmentApiController` | 신청 API (새 파일) | 1 |
+| `ApiExceptionHandler` | 409 응답 | 1 |
+| `PostRepository` | 잠그고 읽기 메서드 | 3 |
+| `EnrollmentService` | 모집글 검사 · 잠그고 읽기 · 중복 예외 | 1 · 3 · 4 |
+| `Enrollment` | UNIQUE 제약 | 4 |
+
+> 코드는 짧다 — **"왜 깨지나" 를 실험으로 보는 것**이 오늘의 핵심이다. 마무리는 **전체 테스트 → GIT → 연습문제**.
+
+## 3. 제공 코드와 테스트 SQL (단계 0)
+
+| 제공 파일 | 역할 |
+| --------- | ---- |
+| `static/rush.html` | **동시 신청 실험 화면** (`/rush.html`, 로그인 후) |
+| `static/js/rush.js` | 요청 n 개를 먼저 모두 만들고 `Promise.all` 로 **같은 순간** 보낸다 (요청마다 다른 아이디로 Basic 인증) |
+| `13주차_동시성테스트.sql` | ① 테스트 회원 user01 ~ user30 (비밀번호 1234) ② 모집글 D (정원 1) · E (정원 5) · F · G (정원 30, 연습) ③ 확인 ④ 초기화 ⑤ UNIQUE 확인 |
+
+```javascript
+// rush.js 핵심 — fetch 는 부르는 즉시 출발한다
+for (let i = 1; i <= n; i++) {
+    const username = mode === 'one' ? 'user01' : 'user' + String(i).padStart(2, '0');
+    jobs.push(enroll(i, username, ids)); // ① 요청 n 개를 먼저 모두 만든다
+}
+const results = await Promise.all(jobs); // ② 모두 끝날 때까지 기다린다
+
+// enroll() : 이 화면의 로그인 쿠키는 보내지 않고(credentials: 'omit'), 아이디는 Authorization 으로만
+fetch('/api/enrollments?postIds=' + postIds, { method: 'POST', credentials: 'omit',
+       headers: { 'Authorization': 'Basic ' + btoa(username + ':1234') } });
+```
+
+③ 확인 쿼리 — **진짜 결과는 화면이 아니라 DB 에서** 본다
+
+```sql
+SELECT p.id, p.title, p.capacity AS 정원, p.applied_count AS 신청인원,
+       (SELECT COUNT(*) FROM enrollments e WHERE e.post_id = p.id) AS 실제신청,
+       (SELECT COUNT(*) - COUNT(DISTINCT e.member_id) FROM enrollments e WHERE e.post_id = p.id) AS 중복
+FROM posts p
+WHERE p.title LIKE '[13주차]%';
+```
+
+| 실험 화면 칸 | 뜻 |
+| ------------ | -- |
+| 모집글 번호 | 신청할 모집글 (여러 개는 쉼표) |
+| 누가 | 서로 다른 회원 user01 ~ / user01 혼자 여러 번 |
+| 요청 수 | 1 ~ 30 (같은 순간 출발) |
+| 결과 | 도착 순서, **200 성공 · 409 거절 · 500 서버 오류**, 걸린 시간 |
+
+## 4. 신청 API (단계 1)
+
+### ① 컨트롤러 — EnrollmentApiController.java (신규)
+
+```java
+@RestController // [13주차] 단계 1 : 신청 API (Postman · 동시 신청 실험용)
+@RequestMapping("/api/enrollments")
+public class EnrollmentApiController {
+    @Autowired
+    private EnrollmentService enrollmentService;
+
+    @PostMapping // POST /api/enrollments?postIds=3 (여러 개는 3,4) — 7주차 Basic 인증으로 로그인
+    public Map<String, Object> enroll(@RequestParam List<Long> postIds, Principal principal) {
+        int count = enrollmentService.confirm(principal.getName(), postIds); // 11주차 신청 확정 그대로
+        return Map.of("username", principal.getName(), "message", count + "개 모집글 신청이 확정되었습니다.");
+    }
+}
+```
+
+**바구니(세션) 없이 번호만 받아 11주차 `confirm()` 을 그대로 부른다** → 검사 규칙도 같다.
+
+### ② 서버 검사 — EnrollmentService 의 confirm() (이미 신청 검사 위)
+
+API 는 화면(담기 버튼)을 거치지 않으므로 **일반 글 번호도 보낼 수 있다** → 서버에서 다시 검사한다.
+
+```java
+if (!post.isRecruit()) { // [13주차] 단계 1 : API 는 화면(담기 버튼)을 거치지 않는다 → 서버에서 다시 검사
+    throw new IllegalStateException("모집글이 아닙니다 : " + post.getTitle());
+}
+if (enrollmentRepository.existsByMemberAndPost(member, post)) { // (기존) 이미 신청 검사
+```
+
+### ③ 409 응답 — ApiExceptionHandler (7주차 연습문제 ②)
+
+```java
+@RestControllerAdvice(assignableTypes = {MemberApiController.class, AdminApiController.class,
+        EnrollmentApiController.class}) // [13주차] 신청 API 도 이 처리를 받는다
+public class ApiExceptionHandler {
+    ...
+    @ExceptionHandler(IllegalStateException.class) // [13주차] 단계 1 : 정원 마감 · 이미 신청 → 409 Conflict
+    public ResponseEntity<Map<String, String>> conflict(IllegalStateException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
+    }
+}
+```
+
+> ⚠ 내 저장소는 7주차에 `assignableTypes` 로 **적용 대상 컨트롤러를 정해 두었다.** 목록에 `EnrollmentApiController.class` 를 넣지 않으면
+> 409 처리가 적용되지 않아 **500** 이 나온다. (PPT 오류 표의 "409 대신 500 '정원이 마감'" 과 같은 증상)
+
+| 상황 | 상태 코드 | 본문 (JSON) |
+| ---- | --------- | ----------- |
+| 신청 성공 | 200 | `{"username":"user01","message":"1개 모집글 신청이 확정되었습니다."}` |
+| 정원 마감 · 이미 신청 · 일반 글 | **409 Conflict** | `{"error":"정원이 마감되었습니다 : …"}` |
+| 로그인 안 함 · 비밀번호 틀림 | 401 | (7주차) |
+
+### Postman 으로 한 번 (Basic Auth → user01 / 1234)
+
+| # | 요청 | 계정 | 실제 결과 |
+| - | ---- | ---- | --------- |
+| 1 | `?postIds=E` | user01 | 200 "1개 모집글 신청이 확정되었습니다." |
+| 2 | 같은 요청 한 번 더 | user01 | 409 "이미 신청한 모집글입니다 : [13주차] 모집글 E …" |
+| 3 | `?postIds=D` | user01 | 200 (D 정원 1 → 마감) |
+| 4 | `?postIds=D` | user02 | 409 "정원이 마감되었습니다 : [13주차] 모집글 D …" |
+| 5 | `?postIds=일반 글` | user02 | 409 "모집글이 아닙니다 : 일반 글" |
+| 6 | `?postIds=E` | No Auth | 401 |
+
+한 번씩 보내면 완벽하다 — 지난주까지라면 여기서 완성. **그런데 30명이 같은 순간 보내면?**
+
+## 5. 30명이 동시에 (단계 2) — ⚠ 고장 4가지
+
+`/rush.html` → 모집글 E · 서로 다른 회원 · 30 → 동시에 보내기 → 이어서 D 로 한 번 더 (아직 잠금 · UNIQUE 없음)
+
+| 모집글 | 정원 | 성공 | 409 | 500 | SQL ③ 신청인원 · 실제 |
+| ------ | ---- | ---- | --- | --- | --------------------- |
+| E | 5 | **7** | 17 | **6** | 5 · **7** |
+| D | 1 | **2** | 27 | **1** | 1 · **2** |
+
+**실행 결과** — E (정원 5) 에 7명 성공, 500 도 6개
+
+![잠금 없이 E 에 30명](docs/images/week13-nolock-e30.png)
+
+**실행 결과** — D (정원 1) 에 2명 성공
+
+![잠금 없이 D 에 30명](docs/images/week13-nolock-d30.png)
+
+| # | 문제 | 보이는 모습 |
+| - | ---- | ----------- |
+| ① | **정원 초과** | 정원 5 에 7명 |
+| ② | **숫자가 안 맞는다** | 신청인원 5 ↔ 실제 7 — 화면은 "마감 5/5" 라서 아무도 모른다 |
+| ③ | **500 서버 오류** | 터미널 : `Deadlock found when trying to get lock` |
+| ④ | **중복 신청** | user01 혼자 여러 번 → 같은 사람이 두 번 들어간다 (단계 3 에서 확실히 보인다) |
+
+검사를 했는데 왜 통과했을까?
+
+## 6. 경쟁 상태 (Race Condition)
+
+신청 코드는 **읽기 → 검사 → 저장** (① 모집글 읽기 ② 마감인가? ③ 저장 · 인원 + 1) 이다.
+두 요청이 ①을 **동시에** 하면 둘 다 "남은 자리 1" 을 보고 **둘 다 통과**한다.
+
+```
+          ① 읽기          ② 검사      ③ 저장 + 인원 고치기     결과
+요청 A   남은 자리 1      통과 ✓      신청 저장, 인원 0 → 1    A 성공
+요청 B   남은 자리 1      통과 ⚠      신청 저장, 인원 0 → 1    B 도 성공
+         (A 아직 저장 전)
+                 ↑ 이 사이의 "틈" 에 B 가 끼어든다          → 정원 1 에 2명, 인원 칸은 1
+```
+
+- **경쟁 상태** : 결과가 "누가 먼저 끝나나" 에 달린 상태
+- **갱신 분실** : 둘 다 0 → 1 로 고쳐서, 두 번 더했는데 **한 번만 남는다** (문제 ② 숫자 불일치)
+- 비유 : 마지막 빵 1개를 두 사람이 동시에 진열대에서 보고 "있네!" → 빵은 1개인데 영수증은 2장
+
+### 코드 돋보기 : 500 의 정체 — 교착 상태 (Deadlock)
+
+```
+WARN  org.hibernate.orm.jdbc.error : Deadlock found when trying to get lock; try restarting transaction
+ERROR dispatcherServlet : Request processing failed: org.springframework.dao.CannotAcquireLockException
+      [update posts set applied_count=?, ... where id=?]          ← 신청 인원을 고치다가
+```
+
+- 두 트랜잭션이 **서로의 잠금을 기다린다** → MySQL 이 알아채고 **하나를 롤백 → 500**
+- 잠금 코드를 안 썼는데 왜 잠금이 생겼나?
+  - 신청 **INSERT** → **외래 키 검사** → 모집글 행에 **읽기 잠금**
+  - 인원 **UPDATE** → **쓰기 잠금** 필요 → 서로 상대의 읽기 잠금이 풀리길 기다린다
+
+| 잠금 | 걸리는 때 | 다른 사람은 |
+| ---- | --------- | ----------- |
+| 읽기 (공유) | 외래 키 검사, `FOR SHARE` | 함께 읽기 ✓ · 고치기 기다림 |
+| 쓰기 (배타) | `UPDATE`, `FOR UPDATE` | 잠그고 읽기 기다림 · 고치기 기다림 |
+
+## 7. 잠금 두 가지 — 낙관적 vs 비관적
+
+- **낙관적 잠금** (공유 문서 비유) : A, B 둘 다 버전 7 을 연다 → A 저장 → 버전 8 → B 저장 → "버전 7 아니네!" → **실패, 다시 하세요**
+- **비관적 잠금** (화장실 열쇠 비유) : A 가 열쇠를 들고 들어간다(FOR UPDATE) → B 는 **문 앞에서 기다린다** → A 가 나오면(커밋) B 가 **최신 상태**를 본다
+
+| 구분 | 낙관적 잠금 (Optimistic) | 비관적 잠금 (Pessimistic) |
+| ---- | ------------------------ | ------------------------- |
+| 생각 | "충돌은 드물 것이다" | "충돌이 잦을 것이다" |
+| JPA 코드 | 엔티티에 `@Version` | `@Lock(PESSIMISTIC_WRITE)` → `SELECT ... FOR UPDATE` |
+| 언제 막나 | **저장할 때** (버전 비교) | **읽을 때** (잠금) |
+| 늦게 온 사람 | 실패 → 다시 시도해야 함 | 기다렸다가 최신 값으로 처리 |
+| 어울리는 곳 | 충돌이 드문 곳 (글 수정, 내 정보) | **충돌이 잦은 곳 (선착순)** |
+| 대가 | 실패 처리 · 재시도 | 기다리는 시간 |
+
+### 코드 돋보기 : 낙관적 잠금 실험 (교수자 실측, 실습에는 넣지 않는다)
+
+`Post` 에 `@Version private int version;` 한 줄 → SQL 이 `update posts set ..., version=? where id=? and version=?` 로 바뀐다 (버전이 다르면 0줄 → 실패).
+
+| E (정원 5) 에 30명 | 성공 | 실제 신청 | 500 | 결과 |
+| ------------------ | ---- | --------- | --- | ---- |
+| 잠금 없음 (단계 2) | 8~9 | 8~9 | 9 ~ 16 | 정원 초과 |
+| 낙관적 (`@Version`) | 5 | 5 | 13 ~ 21 | 정원은 지키지만 절반 넘게 500 |
+| **비관적 (단계 3)** | **5** | **5** | **0** | **정원 정확, 25명 "정원 마감"** |
+
+→ 낙관적 잠금은 **단일 사용자가 본인 글 / 내 정보를 수정**하는 것처럼 동시에 고치는 일이 적은 곳에 쓴다.
+
+## 8. 비관적 잠금 (단계 3)
+
+### ① 잠그고 읽기 — PostRepository (맨 아래)
+
+```java
+// [13주차] 단계 3 : 비관적 잠금 = SELECT ... FOR UPDATE (먼저 잡은 트랜잭션이 끝날 때까지 다른 트랜잭션은 기다린다)
+@Lock(LockModeType.PESSIMISTIC_WRITE)
+@Query("SELECT p FROM Post p WHERE p.id = :id")
+Optional<Post> findByIdForUpdate(@Param("id") Long id);
+```
+
+(import : `java.util.Optional`, `org.springframework.data.jpa.repository.Lock`, `jakarta.persistence.LockModeType`)
+
+| 구분 | `findById` (지금까지) | `findByIdForUpdate` (오늘) |
+| ---- | --------------------- | -------------------------- |
+| SQL | `select ... where id=?` | `select ... where id=? for update` |
+| 다른 사람이 잠갔으면 | 바로 읽는다 | **끝날 때까지 기다린다** |
+| 읽는 값 | 트랜잭션 시작 무렵의 값 | **최신 값** |
+| 잠금 풀림 | - | 커밋 · 롤백할 때 (트랜잭션 끝) |
+
+### ② 신청에 쓰기 — EnrollmentService 의 confirm() : 모집글 읽는 줄 하나만
+
+```java
+for (Long postId : postIds) {
+    Post post = postRepository.findByIdForUpdate(postId) // [13주차] 단계 3 : 잠그고 읽는다 (다른 신청은 줄 서서 기다린다)
+            .orElseThrow(() -> new IllegalStateException("삭제된 모집글이 바구니에 있습니다."));
+    if (!post.isRecruit()) { … }
+    if (enrollmentRepository.existsByMemberAndPost(member, post)) { … }
+    if (post.isFull()) { … } // 이제 앞사람이 끝난 뒤의 "최신 남은 자리" 로 검사
+```
+
+**읽기 → 검사 → 저장이 한 사람씩 차례로** — 6장의 "틈" 이 사라진다.
+
+| | 단계 2 (잠금 없음) | 단계 3 (잠금) |
+| - | ------------------ | ------------- |
+| 두 요청이 동시에 읽으면 | 둘 다 "남은 자리 1" | 한 명은 기다린다 |
+| 두 번째 요청이 보는 값 | 옛날 값 (1) | 앞사람이 저장한 뒤의 값 (0) |
+| 결과 | 정원 초과 | "정원이 마감되었습니다" |
+
+### 잠금 테스트 (SQL ④ 초기화 → 재시작 → 같은 실험 → SQL ③)
+
+| 모집글 | 정원 | 성공 | 409 | 500 | DB 인원 · 실제 |
+| ------ | ---- | ---- | --- | --- | -------------- |
+| D | 1 | **1** | 29 | **0** | 1 · 1 |
+| E | 5 | **5** | 25 | **0** | 5 · 5 |
+
+정원 정확 · 숫자 일치, **500 도 사라졌다** — 모두 줄을 서니 교착 상태가 없다.
+
+**실행 결과** — E : 성공 5 · 거절 25 · 서버 오류 0
+
+![잠금 후 E 에 30명](docs/images/week13-lock-e30.png)
+
+**실행 결과** — D : 성공 1 · 거절 29 · 서버 오류 0
+
+![잠금 후 D 에 30명](docs/images/week13-lock-d30.png)
+
+### 코드 돋보기 : 줄 서기
+
+```
+Hibernate: select p1_0.id,p1_0.applied_count, ... from posts p1_0 where p1_0.id=? for update    ← 잠그고 읽기
+```
+
+- 앞사람이 **커밋해야 잠금이 풀린다** → 다음 사람은 앞사람이 올린 **최신 신청 인원**을 읽는다 → "틈" 이 없다
+- **잠금의 대가 = 기다림** → 잠근 동안은 짧게, 잠근 채로 파일 · 메일 ✘ (12주차처럼 **커밋 뒤에**)
+- MySQL 은 **50초** 넘게 기다리면 포기한다 (`innodb_lock_wait_timeout`)
+- 결과가 **6개씩 묶여 도착**하는 것은 브라우저가 한 사이트에 연결을 6개 정도만 동시에 열기 때문
+
+## 9. 그래도 중복 신청 — 스냅숏 읽기
+
+SQL ④ 초기화 → `/rush.html` : 모집글 E · **user01 혼자 여러 번** · 5 (잠금은 있고 UNIQUE 는 아직 없음)
+
+| 확인 | 결과 |
+| ---- | ---- |
+| 실험 화면 | **200 성공 5번** |
+| SQL ③ : E 실제신청 | **5 (모두 user01) · 중복 4** |
+| 신청인원 | 5 (남은 자리 0 — 다른 사람은 못 들어온다) |
+
+![잠금만 있을 때 user01 혼자 5번](docs/images/week13-lock-user01-dup.png)
+
+잠금으로 줄을 세웠는데 **"이미 신청" 검사가 통과**한다. (더블 클릭 · 새로고침 연타가 이런 상황)
+
+### 코드 돋보기 : 스냅숏 읽기
+
+MySQL 기본 격리 수준은 **REPEATABLE READ** — 한 트랜잭션 안에서는 같은 것을 읽으면 같은 값이 나오게 한다.
+
+| 읽기 | 비유 | 보는 값 | `confirm()` 에서 |
+| ---- | ---- | ------- | ---------------- |
+| 보통 SELECT (스냅숏) | 첫 조회 때 찍은 **사진** | 사진 찍은 순간의 값 | 회원 조회, **이미 신청 검사** |
+| 잠금 읽기 (`FOR UPDATE`) | **창밖**의 지금 모습 | 최신 (기다린 뒤) | 모집글 조회 → 정원 검사는 정확 |
+
+- user01 의 ②번 요청은 ① 회원 조회 때 사진을 찍고(①번 신청이 아직 없을 때) → ② 모집글 FOR UPDATE 에서 기다렸다가 최신 값을 보지만
+  → ③ 이미 신청 검사는 **옛날 사진**을 본다 → "신청 없음" → 또 저장
+- **잠근 행(모집글)만 최신이다** — 다른 표(신청 내역)의 검사는 옛날 사진을 본다 → 이 구멍은 **DB 규칙으로 막자**
+
+## 10. UNIQUE 제약으로 중복 막기 (단계 4)
+
+### ① UNIQUE 제약 — Enrollment.java 의 @Table
+
+```java
+@Entity // [11주차] 단계 4 : 신청 내역 (회원 1명이 모집글 1개에 신청) : enrollments 테이블
+@Table(name = "enrollments", uniqueConstraints = // [13주차] 단계 4 : 같은 회원 + 같은 모집글은 한 줄만 (DB 가 막는다)
+        @UniqueConstraint(columnNames = {"member_id", "post_id"}))
+@Data
+public class Enrollment {
+```
+
+| 구분 | `existsBy...` (11주차) | UNIQUE (오늘) |
+| ---- | ---------------------- | ------------- |
+| 어디서 | 자바 코드 | **DB** |
+| 동시에 오면 | 둘 다 통과할 수 있다 | **두 번째 INSERT 무조건 실패** |
+| 역할 | 친절한 안내 | **마지막 방어선** |
+
+SQL ④ 초기화 **먼저** → 재시작 → SQL ⑤ 로 제약 확인 (`member_id`, `post_id` 두 줄)
+
+> ⚠ **중복 줄이 남은 채 재시작하면 제약 추가가 오류 메시지 없이 조용히 실패한다.** 직접 해 보니 로그에는 `alter table ... add constraint ... unique (member_id, post_id)` 가 찍히는데
+> SQL ⑤ 결과는 비어 있었다. ④ 초기화 → 재시작하니 두 줄이 나왔다.
+
+### ② 예외를 안내로 — confirm() 의 신청 내역 저장 줄을 try 로 감싼다
+
+```java
+try {
+    enrollmentRepository.save(enrollment); // ① INSERT 신청 내역
+} catch (DataIntegrityViolationException e) { // [13주차] 단계 4 : UNIQUE 위반 = 같은 신청이 동시에 들어왔다
+    throw new IllegalStateException("이미 신청한 모집글입니다 : " + post.getTitle());
+}
+```
+
+(import : `org.springframework.dao.DataIntegrityViolationException`)
+
+| 흐름 | 결과 |
+| ---- | ---- |
+| UNIQUE 위반 → `DataIntegrityViolationException` | 그대로 두면 500 |
+| → `IllegalStateException` 으로 바꿔 던지기 | 트랜잭션 롤백 (11주차와 같음) |
+| → API | **409** "이미 신청한 모집글입니다" (단계 1 의 처리) |
+| → 바구니 화면 | 빨간 안내 (11주차 `CartController` 의 처리) |
+
+### 중복 테스트
+
+| 실험 | 성공 | 409 | 500 | 실제 · 중복 |
+| ---- | ---- | --- | --- | ----------- |
+| user01 혼자 5번 | **1** | 4 "이미 신청" | 0 | 1 · 0 |
+| D 에 30명 | 1 | 29 | 0 | 1 · 0 |
+| E 에 30명 | 5 | 25 | 0 | 5 · 0 |
+
+**실행 결과** — user01 : 1번 성공, 4번 "이미 신청"
+
+![UNIQUE 후 user01 혼자 5번](docs/images/week13-unique-user01.png)
+
+### 코드 돋보기 : UNIQUE 가 막는 순간 (실제 로그)
+
+```
+[재시작] alter table if exists enrollments add constraint UKk0aotdlinpd2ygatvr0ff53t5 unique (member_id, post_id)   ← ddl-auto 가 추가
+[중복]   WARN HHH000247: ErrorCode: 1062, SQLState: 23000
+         WARN Duplicate entry '2-2' for key 'UKk0aotdlinpd2ygatvr0ff53t5'                                         ← DB 가 거절
+         → DataIntegrityViolationException → IllegalStateException → 롤백 → 409
+```
+
+| 지킬 것 | 지키는 장치 | 주차 |
+| ------- | ----------- | ---- |
+| 여러 개는 전부 or 전무 | `@Transactional` | 11 |
+| 화면엔 확정된 사실만 | `@TransactionalEventListener` | 12 |
+| **정원 (동시에 와도)** | **`FOR UPDATE`** | **13** |
+| **중복 (동시에 와도)** | **UNIQUE 제약** | **13** |
+
+**정원은 잠금이, 중복은 UNIQUE 가** 지킨다.
+
+## 11. 실무 : 서버가 여러 대라면
+
+DB 잠금 · UNIQUE 는 **DB 하나를 함께 쓰면 서버가 여러 대여도 동작**한다. 자바 `synchronized` 는 **서버 한 대 안에서만** 줄을 세우므로 ✘.
+
+| 방법 | 줄 세우는 곳 | 서버 여러 대 |
+| ---- | ------------ | ------------ |
+| `synchronized` (자바) | 서버 한 대의 메모리 | ✘ 서버마다 따로 |
+| `FOR UPDATE` (오늘) | DB 의 행 | ✓ |
+| UNIQUE (오늘) | DB 의 인덱스 | ✓ |
+| 분산 잠금 · 대기열 | 따로 둔 서버 (Redis 등) | ✓ (DB 부담도 줄인다) |
+
+## 12. 전체 테스트 & 오류 해결
+
+처음부터 다시 : SQL ④ 초기화 → D · E 30명 → user01 5번 → SQL ③
+
+| 증상 | 원인 → 해결 |
+| ---- | ----------- |
+| 실험 화면 결과가 모두 404 · 405 | 신청 API 주소 확인 (`/api/enrollments`, POST) |
+| 모두 401 | `13주차_동시성테스트.sql` ① 미실행 (user01 ~ user30 없음) |
+| 409 대신 500 "정원이 마감" | `ApiExceptionHandler` 에 `IllegalStateException` 처리 누락 (내 저장소 : `assignableTypes` 에 `EnrollmentApiController` 누락) |
+| 잠금을 넣었는데 정원 초과 | `confirm()` 이 아직 `findById` / `@Transactional` 이 빠졌다 |
+| `findByIdForUpdate` 실행 오류 | `@Query` 의 `:id` 와 `@Param("id")` 이름 확인 |
+| UNIQUE 를 넣었는데 중복 | 중복 줄이 남은 채 재시작 → 제약이 조용히 안 생김 → ④ 초기화 → 재시작 → ⑤ 확인 |
+| 중복 신청이 500 | `DataIntegrityViolationException` 을 잡아 바꾸지 않았다 |
+
+## 13. GIT 업로드
+
+README 에 `13주차 동시성 제어 + 선착순 신청 완료` 를 적고 커밋 · 푸시한다.
+**새 파일 3개**(`EnrollmentApiController`, `rush.html`, `rush.js`)가 커밋에 들어갔는지 확인한다.
+
+## 수업에서 확인한 것 정리
+
+| 용어 | 한 줄 뜻 | 비유 |
+| ---- | -------- | ---- |
+| 경쟁 상태 | 검사 → 저장 사이의 틈에 다른 요청이 끼어든다 | 마지막 빵을 둘이 동시에 "있네!" |
+| 갱신 분실 | 둘 다 옛날 값으로 고쳐서 한 번이 사라진다 | 두 번 더했는데 1 |
+| 교착 상태 | 서로의 잠금을 기다리다 멈춘다 → MySQL 이 하나를 롤백 | 좁은 골목 |
+| 낙관적 잠금 | 저장할 때 버전을 비교, 늦은 사람은 실패 | 공유 문서 "다른 사람이 수정함" |
+| 비관적 잠금 | 읽을 때 잠근다 (`FOR UPDATE`), 늦은 사람은 기다림 | 화장실 열쇠 |
+| 스냅숏 읽기 | 보통 SELECT 는 첫 조회 때의 사진을 본다 | 사진 vs 창밖 |
+| UNIQUE 제약 | 같은 줄은 DB 가 두 번 거절 — 마지막 방어선 | 출입 명부 |
+| 잠그는 순서 | 여러 개는 모두 같은 순서로 잠근다 | 번호표 순서대로 |
+
+> **동시성 버그는 동시에 보내 봐야 보인다 — 잠금으로 줄 세우고, 제약으로 마지막을 막는다**
+
+---
+
+# 13주차 과제
+
+## 문제 — 신청기 개선하기 (잠그는 순서)
+
+- 모집글 **F, G 를 함께** 신청 (`F,G`) — **짝수 번째 회원은 G, F 순서로** (실험 화면 : ☑ 짝수 번째는 거꾸로)
+- 정원 30 으로 넉넉한데 **30명 중 10명 안팎이 500** (교착 상태)
+- 힌트 : **모두 같은 순서로 잠그면 교착이 없다** — `TreeSet` (번호 순 정렬)
+
+| # | 실험 | 기대 결과 |
+| - | ---- | --------- |
+| 1 | 고치기 전 거꾸로 섞기 · 30 | 500 이 7 ~ 13개 |
+| 2 | 고친 뒤 같은 실험 | 30명 모두 성공, 500 없음 |
+| 3 | SQL ③ | F · G 신청인원 30 = 실제 30 |
+
+## 풀이 순서
+
+### 1단계. 고치기 전 — 교착 상태 확인
+
+단계 3 의 `FOR UPDATE` 는 **모집글마다** 잠그고, `confirm()` 은 받은 순서대로 `for` 를 돈다.
+
+```
+홀수 회원 (F,G) : F 🔒 → G 기다림          서로 상대가 쥔 열쇠를 기다린다
+짝수 회원 (G,F) : G 🔒 → F 기다림          → 교착 → MySQL 이 하나를 롤백 → 500
+```
+
+**실행 결과** — 성공 19 · 거절 0 · **서버 오류 11** (터미널 : `Deadlock found when trying to get lock`, ErrorCode 1213)
+
+![고치기 전](docs/images/week13-order-before.png)
+
+### 2단계. 번호 순으로 잠그기 — EnrollmentService 의 confirm()
+
+`for` 한 줄만 바꾼다. (import : `java.util.TreeSet`)
+
+```java
+// [13주차 연습문제 ①] 잠그는 순서 : TreeSet 으로 번호 순 정렬 → 모두 같은 순서로 잠그면 교착 상태가 없다
+for (Long postId : new TreeSet<>(postIds)) {
+    Post post = postRepository.findByIdForUpdate(postId) // [13주차] 단계 3 : 잠그고 읽는다 (다른 신청은 줄 서서 기다린다)
+            .orElseThrow(() -> new IllegalStateException("삭제된 모집글이 바구니에 있습니다."));
+```
+
+| 포인트 | 이유 |
+| ------ | ---- |
+| `new TreeSet<>(postIds)` | `[4, 3]` 이든 `[3, 4]` 이든 **`[3, 4]`** 로 정렬 → 누구든 F → G 순서로 잠근다 |
+| 두 번째 사람은 **첫 잠금(F)에서 줄만 선다** | 상대가 쥔 열쇠를 들고 기다리는 일이 없다 → 교착 없음 |
+| `confirm()` 에서 고친다 | API 는 `List`(보낸 순서), 바구니는 `LinkedHashSet`(담은 순서) — **둘 다 지나는 곳**이라 한 번에 해결 |
+
+```
+홀수 회원 : F 🔒 → G 🔒 ✓
+짝수 회원 : F 기다림 → F 🔒 → G 🔒 ✓          모두 같은 순서 → 줄만 선다
+```
+
+**실행 결과** — 30명 모두 성공 · 서버 오류 0
+
+![고친 뒤](docs/images/week13-order-after.png)
+
+## 결과 정리
+
+| # | 실험 | 기대 결과 | 확인 |
+| - | ---- | --------- | ---- |
+| 1 | 고치기 전 거꾸로 섞기 · 30 | 500 이 7 ~ 13개 | ✅ 성공 19 · 500 11 |
+| 2 | 고친 뒤 같은 실험 | 30명 모두 성공, 500 없음 | ✅ 성공 30 · 500 0 |
+| 3 | SQL ③ | F · G 신청인원 30 = 실제 30 | ✅ 30 · 30 (고치기 전에도 19 · 19 로 숫자는 일치 — 롤백된 11명은 전부 or 전무) |
+
+### 추가 · 수정한 파일
+
+| 구분 | 파일 | 핵심 |
+| ---- | ---- | ---- |
+| 단계 0 | `static/rush.html`, `static/js/rush.js` | 제공 코드 그대로 (동시 신청 실험 화면) |
+| 단계 1 | `controller/EnrollmentApiController.java` (신규) | `POST /api/enrollments?postIds=` → `confirm()` |
+| 단계 1 | `controller/ApiExceptionHandler.java` | `IllegalStateException` → **409**, `assignableTypes` 에 신청 API 추가 |
+| 단계 1 · 3 · 4 | `model/service/EnrollmentService.java` | `isRecruit()` 검사, **`findByIdForUpdate`**, UNIQUE 위반 → `IllegalStateException` |
+| 단계 3 | `model/repository/PostRepository.java` | `@Lock(PESSIMISTIC_WRITE)` + `@Query` **`findByIdForUpdate`** |
+| 단계 4 | `model/domain/Enrollment.java` | `@UniqueConstraint(columnNames = {"member_id", "post_id"})` |
+| 연습 ① | `EnrollmentService.confirm()` | `for (Long postId : new TreeSet<>(postIds))` |
+
+이 과제로 확인한 것은 **잠금이 줄을 세워 주더라도, 여러 개를 잠글 때 사람마다 순서가 다르면 서로 상대의 열쇠를 기다리는 교착 상태가 생긴다는 점**,
+그리고 **모두 같은 순서(번호 순)로 잠그면 줄만 설 뿐 교착이 사라진다는 점**이다.
