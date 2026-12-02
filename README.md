@@ -61,30 +61,9 @@
 - 자바 언어로 작성되어 **JVM 위에서 실행**된다
 - 주요 기능은 **자동 환경설정**, 자동 빌드 및 리로드
 
-### 전자정부 표준 프레임워크 (eGov)
-
-스프링을 기반으로 2010년 이후 공개된, 국내 공공기관 웹 프로젝트의 표준이다. 요구 기술은 **자바, JSP, jQuery, eGov**이며 최근 스프링 부트 지원이 시작되었다.
-
-프레임워크를 쓰는 이유는 다음 8가지로 정리된다.
-
-| 개발 용이성     | 시스템 복잡도 감소    | 이식성          | 품질보증                   |
-| --------------- | --------------------- | --------------- | -------------------------- |
-| **운영 용이성** | **개발코드의 최소화** | **변경 용이성** | **설계와 코드의 재사용성** |
-
----
-
 ## 2. 개발 환경 설정
 
-### 2-1. VS Code 확장 모듈
-
-직접 검색해서 설치한 뒤 **VS Code를 재시작**해야 적용된다.
-
-| 설치할 확장 팩                 | 자동으로 함께 추가되는 확장                                                                                                         |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **Extension Pack for Java**    | Visual Studio IntelliCode, Language Support for Java, Debugger for Java, Maven for Java, Java Test Runner, Project Manager for Java |
-| **Spring Boot Extension Pack** | Spring Boot Tools, Spring Initializr Java Support, Spring Boot Dashboard, Cloudfoundry Manifest YML, Concourse CI Pipeline Editor   |
-
-### 2-2. JDK 환경 설정
+### 2-1. JDK 환경 설정
 
 자바 연동에 문제가 생긴 경우에만 하면 된다.
 
@@ -108,7 +87,7 @@
 
 > **주의** — 설치된 JDK의 **버전 경로를 정확히** 확인할 것
 
-### 2-3. 새 프로젝트 만들기 (Spring Initializr)
+### 2-2. 새 프로젝트 만들기 (Spring Initializr)
 
 팔레트 `Ctrl + Shift + P` → **spring maven** 입력 → `Spring Initializr: Create a Maven Project`
 
@@ -252,23 +231,6 @@ Started DemoApplication in 0.625 seconds
 
 ![index 메인페이지](docs/images/index.png)
 
-### 실행 시 에러가 나는 경우
-
-DB 관련 소프트웨어를 아직 설정하지 않았으므로, 최상단 `pom.xml`에서 DB 관련 의존성을 **주석 처리**한다. 주석 단축키는 선택 후 `Ctrl + /` 이다.
-
-```xml
-<!-- <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-data-jpa</artifactId>
-    </dependency> -->
-```
-
-> 이 저장소에서는 `spring-boot-starter-data-jpa`, `spring-boot-starter-data-jpa-test`, `mysql-connector-j` 를 주석 처리했다.
-
-**왜 주석 처리해야 하나** — 스프링 부트는 시작할 때 JPA와 MySQL Driver를 발견하면 DB 접속 정보(DataSource)를 자동으로 만들려 한다. 그런데 아직 접속 정보를 설정하지 않았으므로 실패하면서 애플리케이션이 종료된다.
-
----
-
 ## 6. 스프링 부트 동작 과정
 
 ### 6-1. 웹 서버와 WAS
@@ -407,15 +369,6 @@ public class DemoController {
 - `@GetMapping("/hello")` — 주소창에 `/hello` 를 치면 이 메서드가 실행된다
 - `model.addAttribute("data", "반갑습니다.")` — 뷰로 넘길 데이터를 `data` 라는 이름으로 담는다
 - `return "hello"` — 이 문자열이 **viewName**이며 `templates/hello.html` 과 연결된다
-
-### 클래스 이름 작성 규칙
-
-| 작성 규칙                               | 예                                    |
-| --------------------------------------- | ------------------------------------- |
-| 하나 이상의 문자로 이루어져야 한다      | `Car`, `SportsCar`                    |
-| 첫 번째 글자는 숫자가 올 수 없다        | `3Car` (X)                            |
-| `$`, `_` 외의 특수문자는 사용할 수 없다 | `$Car`, `_Car` / `@Car`(X), `#Car`(X) |
-| 자바 키워드는 사용할 수 없다            | `int`(X), `for`(X)                    |
 
 ### 404 에러가 나는 경우
 
@@ -559,44 +512,7 @@ public String hello2(Model model) {
 3주차는 **부트스트랩 5 기반 포트폴리오 템플릿을 스프링 부트 프로젝트에 이식하고, 내 정보로 바꾸는 것**이 목표다.
 2주차까지는 `hello.html` 같은 연습용 화면만 만들었다면, 3주차부터는 **실제로 학기말까지 계속 쓸 메인 화면**을 만들기 시작한다.
 
-## 1. 웹 트렌드 — 웹 호스팅과 기술 스택
-
-### 웹 호스팅의 종류
-
-| 구분    | 내용                         | 특징                           |
-| ------- | ---------------------------- | ------------------------------ |
-| 일반 웹 | 카페24, 아임웹, 윅스, 가비아 | 서버의 일부(공간)만 임대, 저렴 |
-| 맞춤형  | VPS 호스팅, 클라우드         | 확장 가능하지만 비용이 높음    |
-
-- **웹 사이트의 종류** : 랜딩(원페이지) / 회사소개 / 맞춤형(쇼핑몰, 예약 등)
-- **고객이 원하는 가격대** : 배포 가능한 최저가 → 확장은 고려하지 않는 경우가 많다
-- **개발 전 최우선 과제** : 호스팅 및 추가 기능을 포함한 **최종 견적서**
-
-### 스프링 부트는 어디에 적합한가?
-
-스프링 부트는 **맞춤형 웹 서비스**에 적합하고, 그래서 **VPS/클라우드 환경이 필요**하다.
-일반 웹 호스팅(카페24 저가 상품)에는 올릴 수 없다는 뜻이다.
-
-- 우리 프로젝트 기준 환경 : **CAFE24 VPS(자바)**, 스프링 3.5 버전(JAVA 21)
-- 요금제 : DEV-B, C 기준 월 66,000 ~ 132,000원
-- 개발자의 고충 : **배포 시에 발생하는 문제들** (로컬에선 되는데 서버에선 안 되는 상황)
-
-### 전체 기술 스택 흐름
-
-```
-Client(브라우저) ──HTTP Request──▶ WAS(Apache Tomcat) ──▶ Spring Boot
-                                                            ├─ ① MVC 방식  → Thymeleaf(템플릿 엔진) → 렌더링된 View
-                                                            └─ ② API 방식  → JSON 응답
-                                     빌드 : Maven / 테스트 : JUnit 5
-                                     DB 접근 : MySQL Driver → MySQL
-```
-
-이번 학기 개발 요약(매주 누적)
-
-- 메인 화면 : **(PUBLIC) 개인 포트폴리오 화면 추가**, **프로필 정보 업데이트**
-- 데이터베이스 연동(필수) : 로그인/로그아웃, 이미지 업로드/페이징, 게시판 CRUD, 주문/장바구니, 실시간 알림, 예약/중복 방지
-
-## 2. 부트스트랩(Bootstrap 5) 이란
+## 1. 부트스트랩(Bootstrap 5) 이란
 
 미리 정의된 **CSS 클래스와 컴포넌트를 제공**하는 프론트엔드 툴킷이다.
 직접 CSS를 짜지 않고 `class="이름"` 만 붙이면 디자인이 적용된다.
@@ -612,7 +528,7 @@ Client(브라우저) ──HTTP Request──▶ WAS(Apache Tomcat) ──▶ Sp
 > 핵심 : 부트스트랩은 **대부분 `class="템플릿 이름"` 으로 지정**해서 쓴다.
 > 예) `bg-primary`, `bg-success`, `btn`, `container`, `row`, `col-lg-6`
 
-## 3. 개인 포트폴리오 템플릿 적용하기
+## 2. 개인 포트폴리오 템플릿 적용하기
 
 ### 사용한 템플릿
 
@@ -719,13 +635,7 @@ src/main/resources/
 --copyright-font-size: 14px;
 ```
 
-### 개발자 모드(F12)로 확인한 버그
-
-- 소스 코드는 정상 로딩되지만 **에러 라인 497, 505, 557** 에서 경고가 뜬다
-- 원인 : **`id` 와 `label` 의 `for` 속성 이름이 일치하지 않음**
-- 폼 전송 자체는 문제없지만, 라벨 클릭 시 포커스 이동 / 브라우저 자동완성 힌트 / 스크린리더 접근성이 깨진다
-
-## 4. 프로필 수정하기 (오늘 수업의 메인)
+## 3. 프로필 수정하기 (오늘 수업의 메인)
 
 ### ① 내 소개 키워드 찾기
 
@@ -851,13 +761,6 @@ Services 카드의 **Discover More 버튼(현재 링크가 비어 있음)** 을 
 | `noreferrer` | 이동한 페이지에 Referer 헤더를 넘기지 않음. 유입 경로 노출을 막음. `noopener` 효과도 포함        |
 
 > 참고 : 실무 프로젝트에서 **모든 페이지 로깅이 필요한 경우**에는 이렇게 하지 않고 컨트롤러에서 처리한다.
-
-## 5. 반응형 화면 확인
-
-- PC는 큰 문제 없음
-- 모바일 모드로 확인하는 방법
-  - **F12** 개발자 모드 전환 → **좌측 상단 기기 툴바 아이콘** 또는 **Ctrl + Shift + M**
-  - Device 타입을 바꿔가며 각 장치 별 화면 비율을 확인한다
 
 ## 수업에서 확인한 것 정리
 
@@ -1029,33 +932,7 @@ server.compression.min-response-size=1024
 4주차는 **스프링 부트에 MySQL을 연결하고, JPA로 데이터를 꺼내 화면에 출력**하는 것이 목표다.
 3주차까지는 화면(프론트)만 만들었다면, 이번 주부터는 **실제 데이터베이스에서 값을 읽어온다.**
 
-## 1. 웹 트렌드 — 데이터베이스와 MySQL
-
-### 데이터베이스 동향
-
-- **ORACLE, MySQL이 아직 RDB 대세** (그 외 PostgreSQL, MariaDB, SQLite 등)
-- **오픈소스 DBMS 인기** — 클라우드·컨테이너 환경 확산, 사이버 보안, AI/ML
-- 최신 AI 및 빅데이터 영역에서 **NoSQL** 시장이 크게 성장
-
-프로젝트 시작 단계에서 데이터베이스를 고를 때의 기준
-
-| 기준 | 내용 |
-| ---- | ---- |
-| 비용 | 가장 먼저 고려하는 항목 |
-| 안정성/호환성 | 게임 서버의 경우 특히 중요 |
-| 최적화 vs 플랫폼 종속성 | 유니티는 SQLite, MySQL 등 |
-| 장르별 환경 | 속도/일관성/지연, 확장성, 접속자 규모 변화 |
-
-### MySQL
-
-- 오픈 소스 기반 RDB, **2010년 오라클이 썬(Sun)을 인수**하며 오라클 소유가 됨
-- 무료/상용화 버전이 분리되어 있음 — **오픈 코어 모델**
-  - 소스는 공개하지만 **부가 기능은 유료화** (MySQL Enterprise : 백업, 모니터링, 고가용성)
-- 최신 8.X~9 버전에서 **NoSQL 지원 시작**
-- 게시판, 블로그, CMS 등에서 폭넓게 활용 (워드프레스, 리눅스 기본 APM)
-- **스프링 부트 4.x 환경에서는 JPA를 통해 데이터를 제어**한다
-
-## 2. JPA란 무엇인가
+## 1. JPA란 무엇인가
 
 ### JPA (Java Persistence API)
 
@@ -1100,7 +977,7 @@ JPA  →  Hibernate  →  JDBC
 Relational Database (MySQL)
 ```
 
-## 3. 데이터베이스 연동하기
+## 2. 데이터베이스 연동하기
 
 ### ① pom.xml 주석 해제
 
@@ -1196,14 +1073,7 @@ HikariPool-1 - Start completed.
 | `NullPointerException` / `Unable to determine Dialect` | 패스워드 오류, db 이름 오류 |
 | 위와 동일 | **pom.xml의 2가지 모듈(JPA, 커넥터)을 주석 해제하지 않은 경우** |
 
-### ⑤ VS Code MySQL 확장 설치
-
-- 확장에서 **mysql 검색 후 설치** → 좌측 Database 버튼 활성화
-- Host `127.0.0.1`, Port `3306`, Username `root`, Database `spring` 입력 후 SAVE → 연결
-- 빈 데이터베이스가 보이면 성공
-- 이후 서버 상태 확인, dump/import 백업, Open in terminal 등 **관리 툴로 계속 사용**한다
-
-## 4. 구조 변경 — 계층별 패키지 분리
+## 3. 구조 변경 — 계층별 패키지 분리
 
 ### 왜 나누나
 
@@ -1263,7 +1133,7 @@ MySQL (spring)
 결과는 다시 ⑤ → ⑥ → ⑦ → ⑧ 순서로 거꾸로 올라와 화면(JSON/HTML)으로 응답된다.
 **핵심은 컨트롤러, 서비스, 리포지토리 세 가지다.**
 
-## 5. 테스트 페이지 만들기
+## 4. 테스트 페이지 만들기
 
 ### ① 엔티티 클래스 — `model/domain/TestDB.java`
 
@@ -1653,28 +1523,7 @@ $2a$ 10$ NVoiGbQTms7n8bJ2PZszWu Ug7c333QXBefQL7fyD4Eos1BooOBS4m
 > **해시도 안전하지 않다?** MD5, SHA-1은 대입 공격에 취약하다.
 > 그래서 **BCrypt, Argon2** 같은 "느린 해시 + 솔트"를 쓴다.
 
-## 3. 로그인 방식의 변화
-
-| 방식 | 시기 | 내용 |
-| ---- | ---- | ---- |
-| **세션(Session)** | **오늘 실습** | 서버가 로그인 저장, 브라우저는 **JSESSIONID** 쿠키. 전통적인 웹 사이트(Thymeleaf, JSP) |
-| 토큰(JWT) | 7주차~ | 서버 저장 X, 앱 · REST API |
-| 소셜 로그인(OAuth2) | - | 카카오 · 네이버 · 구글 로그인 |
-| 패스키(Passkey) | 확산 중 | 지문 · 얼굴 인증, 비밀번호 없음 |
-
-세션 방식의 동작
-
-```
-1. 요청           →  서버
-2.                   세션ID 발급
-3. 응답 🍪        ←  cookie에 세션ID 저장 (JSESSIONID)
-4. 요청 🍪        →  세션ID가 담겨있는 cookie
-5.                   세션ID 확인, 해당 세션에 관련된 정보 확인
-```
-
-**Spring Security** 는 스프링 공식 보안 프레임워크이며, 부트 4.x 에서는 시큐리티 7.1.x 를 사용한다.
-
-## 4. 의존성 모듈 추가
+## 3. 의존성 모듈 추가
 
 `pom.xml` 에 2개를 추가하고 **새로고침(Reload)** 한다.
 
@@ -1721,7 +1570,7 @@ DispatcherServlet → @Controller (통과한 요청만)
 > **CSRF** : 다른 사이트가 내 쿠키로 몰래 POST 할 수 있는 공격.
 > 그래서 폼에 `th:action` 을 쓰면 **hidden `_csrf` 토큰이 자동 삽입**된다.
 
-## 5. 구조 변경 — 오늘 작성할 파일 6개
+## 4. 구조 변경 — 오늘 작성할 파일 6개
 
 ```
 com/example/demo/
@@ -1765,7 +1614,7 @@ com/example/demo/
    성공 → 세션 저장 + JSESSIONID → /        실패 → /login?error
 ```
 
-## 6. 보안 설정 — SecurityConfig
+## 5. 보안 설정 — SecurityConfig
 
 `config` 폴더에 `SecurityConfig.java` 를 생성한다.
 
@@ -1821,14 +1670,7 @@ GET /testdb (로그인)        → authenticated()   → 200 회원 목록
 
 > `anyRequest()` 는 **항상 마지막**에 와야 한다. 처음 일치한 규칙이 적용되기 때문이다.
 
-### 람다 DSL 문법
-
-| 구분 | 내용 |
-| ---- | ---- |
-| 매개변수 자동 주입 | `@Bean` 메서드의 매개변수(예: `HttpSecurity http`)는 스프링이 자동으로 삽입 |
-| 람다 DSL 사용 | `.and()` 로 이어 쓰는 방식은 6.x에서 사용 중단, **7.x에서 제거** → 람다 방식으로 작성 |
-
-## 7. 요청 페이지 — MemberController
+## 6. 요청 페이지 — MemberController
 
 `controller` 폴더에 `MemberController.java` 를 생성한다.
 
@@ -1859,7 +1701,7 @@ public class MemberController {
 
 ![로그인 화면](docs/images/week5-login.png)
 
-## 8. 회원 엔티티 — Member
+## 7. 회원 엔티티 — Member
 
 `domain` 폴더에 `Member.java` 를 생성한다. 다수 테이블이 생성될 수 있기 때문에 파일로 분리한다.
 
@@ -1897,7 +1739,7 @@ public class Member {
 
 > `username` 은 **로그인 아이디**다. 중복되면 누구인지 알 수 없으므로 `unique = true` 가 필수다.
 
-## 9. 회원 리포지토리 — MemberRepository
+## 8. 회원 리포지토리 — MemberRepository
 
 ```java
 @Repository // 리포지토리 등록
@@ -1918,7 +1760,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
 > **메서드 이름 규칙만 지키면 JPA가 SQL을 대신 만든다.**
 > `Optional` 은 회원이 없을 수도 있으므로 null 대신 안전하게 쓰기 위함이다 (자바 8, NPE 방지).
 
-## 10. 가입 데이터 — DTO (MemberForm)
+## 9. 가입 데이터 — DTO (MemberForm)
 
 `model` 아래 `dto` 폴더를 생성하고 `MemberForm.java` 를 만든다.
 
@@ -1945,7 +1787,7 @@ public class MemberForm { // 회원가입 화면 → 컨트롤러로 전달되�
 
 > **폼의 `name` 속성 = DTO 필드 이름** 이면 자동으로 저장된다(바인딩).
 
-## 11. 회원가입 서비스 — MemberService
+## 10. 회원가입 서비스 — MemberService
 
 ```java
 @Service // 서비스 등록
@@ -1978,7 +1820,7 @@ public class MemberService {
 
 > `@Autowired` 는 **바로 아래 한 개의 필드에만** 적용된다. 없으면 NPE 발생.
 
-## 12. 회원가입 컨트롤러
+## 11. 회원가입 컨트롤러
 
 기존 `MemberController.java` 에 추가한다.
 
@@ -2017,7 +1859,7 @@ id | name   | password                                                     | rol
 > 비밀번호가 **둘 다 `123123` 인데 해시가 완전히 다르다.**
 > BCrypt가 매번 다른 **랜덤 솔트**를 붙여 계산하기 때문이다. 평문 저장이었다면 둘 다 똑같이 보였을 것이다.
 
-## 13. 로그인 연결 — UserDetailsService
+## 12. 로그인 연결 — UserDetailsService
 
 기존 `MemberService.java` 에 **`implements UserDetailsService`** 를 추가한다.
 시큐리티에 **회원 조회 방법**을 제공하는 부분이다.
@@ -2055,7 +1897,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
 | **계정 존재 여부 숨김** | 아이디 없음은 빠르고, 있음은 BCrypt 연산으로 느림 → 시간 차이로 가입 아이디 파악 가능 | 아이디가 없어도 **가짜 BCrypt 연산을 수행해 응답 시간 통일**, 오류 메시지도 통일 |
 | **역할 분리** | 로그인 기능마다 직접 구현하면 보안 수준이 제각각 | 개발자는 사용자 조회(`UserDetailsService`)만 구현 |
 
-## 14. 로그인 테스트
+## 13. 로그인 테스트
 
 서버를 재시작하면 터미널에서 **`generated security password` 가 사라진다.** 우리 회원 DB를 쓴다는 뜻이다.
 
@@ -2095,7 +1937,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
 - 비로그인 : 로그인 버튼만 보임
 - 로그인 : 아이디님 + 로그아웃
 
-## 15. 로그아웃 설정
+## 14. 로그아웃 설정
 
 기존 `SecurityConfig.java` 의 `.formLogin(...)` 뒤에 이어서 추가한다.
 (주의 : `.permitAll());` 의 마지막 `;` 를 지우고 이어서 작성)
@@ -2121,22 +1963,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
 > **주소창에 `/logout` 직접 입력(GET)은 동작하지 않는다.**
 > CSRF 보호 때문에 로그아웃은 **POST 폼만** 가능하다.
 
-## 16. 전체 테스트 & 오류 해결
-
-처음부터 다시 : **가입 → 로그인 → 회원목록 → 로그아웃 → 차단 확인**
-
-| 증상 | 원인 → 해결 |
-| ---- | ----------- |
-| 메인 디자인 깨짐 | `/css/**` 등 `permitAll` 누락 |
-| 로그인 화면 무한 이동 | `/login` `permitAll` 누락 |
-| 가입/로그인 시 403 | `action=` 사용 → **`th:action`** 사용 (CSRF 토큰) |
-| 로그인이 계속 실패 | `loadUserByUsername` 미구현, `implements` 누락 |
-| `There is no PasswordEncoder mapped for the id "null"` | DB에 평문 비밀번호 → 가입 기능으로 다시 생성 |
-| 로그인·로그아웃 버튼 둘 다 보임 | extras 의존성 누락 → `pom.xml` 확인 |
-
-> 참고 : `@Autowired` 필드 주입 경고 → 실무는 **생성자 주입** 권장 (추후 변경)
-
-## 17. DB 비밀번호 분리 — local.properties
+## 15. DB 비밀번호 분리 — local.properties
 
 **`application.properties` 에 DB 비밀번호를 그대로 적으면 코드와 함께 노출된다.**
 
@@ -2325,18 +2152,6 @@ admin     ┘         ADMIN    ──────▶  권한 변경 · 회원 �
 
 - **최소 권한 원칙 (Least Privilege)** : 해킹 당한 후 피해를 최소화한다
 - 보안 기능 구현(필수) : 로그인했어도 **요청마다 권한 검사**
-
-### 서비스별 역할 예시
-
-| 서비스 | 역할(ROLE) 예시 |
-| ------ | --------------- |
-| 쇼핑몰 | 구매자 · 판매자 · 운영자 |
-| 학사 시스템 | 학생 · 교수 · 학사 관리자 |
-| GitHub 저장소 | Read · Triage · Write · Maintain · Admin |
-| **우리 포트폴리오** | **USER · MANAGER · ADMIN** |
-
-- 관리자 화면은 **URL부터 분리** : `/admin/**`
-- 위험한 기능(권한 변경·삭제)은 **관리자만**
 
 ## 3. 구조 변경 — 오늘 작성할 파일 4개
 
@@ -2725,20 +2540,6 @@ URL    .requestMatchers(...).hasRole("ADMIN")      ← 메서드 형태
 메서드 @PreAuthorize("hasRole('ADMIN')")           ← 문자열
 ```
 
-## 16. 전체 테스트 & 오류 해결
-
-세 계정으로 처음부터 다시 : **비로그인 → student1 → admin**
-
-| 증상 | 원인 → 해결 |
-| ---- | ----------- |
-| `ROLE_ADMIN should not start with ROLE_` | `hasRole("ROLE_ADMIN")` → `hasRole("ADMIN")` |
-| `Can't configure requestMatchers after anyRequest` | 규칙 순서 → `/admin/**` 를 위로 |
-| USER 도 `@PreAuthorize` 메서드 실행됨 | `@EnableMethodSecurity` 누락 |
-| SQL 로 ADMIN 줬는데 메뉴 안 보임 | **다시 로그인** (세션 권한) |
-| 403 때 하얀 Whitelabel 화면 | `templates/error/403.html` 위치 확인 |
-| `/admin/members` 500 오류 | `return "admin/members"` (폴더 포함) |
-| 권한 변경 시 400 | `name="role"` ↔ `@RequestParam String role` |
-
 ## 수업에서 확인한 것 정리
 
 | 항목 | 핵심 |
@@ -2899,24 +2700,7 @@ PDF 29p 기대 결과표와 정확히 일치한다.
 - 기존 페이지는 완성된 화면을 응답했다
 - 오픈 API 예 : 지도·길찾기, 간편결제, 소셜 로그인, 날씨, 공공데이터포털(버스 도착·미세먼지)
 
-## 2. 프론트엔드와 백엔드
-
-| 구분 | 서버가 하는 일 | 브라우저가 하는 일 |
-| ---- | -------------- | ------------------ |
-| **SSR** (6주차까지 우리 방식) | Thymeleaf 로 **HTML을 완성**해서 보냄 | 받아서 보여 주기만 |
-| **CSR** (요즘 많이 쓰는 방식) | **JSON 데이터만** 보냄 (REST API) | React · Vue · 앱이 **화면을 직접 출력** |
-
-| 구분 | React | Vue |
-| ---- | ----- | --- |
-| 대표 확장 프레임워크 | Next.js | Nuxt |
-| 모바일 앱 | React Native 로 앱까지 개발 | 공식 앱 도구 없음 |
-| 생태계·자료 | 매우 큼, 라이브러리·채용 공고 가장 많음 | 충분함, 중국·아시아권에서 강세 |
-| 잘 맞는 곳 | 대규모 서비스, 웹 + 앱을 함께 하는 팀 | 빠른 개발, 중소 규모, 기존 페이지에 일부만 도입 |
-
-두 방식은 **혼용**한다 — 관리자 화면은 Thymeleaf, 앱·외부 연동은 API.
-오늘은 **회원 관리를 API 로 구현**한다.
-
-## 3. REST 와 JSON
+## 2. REST 와 JSON
 
 **REST** 는 API 설계 방식이다. 핵심은 **주소(URL)는 무엇을, 메서드는 어떻게**다.
 
@@ -2942,18 +2726,7 @@ PDF 29p 기대 결과표와 정확히 일치한다.
 
 API 테스트 도구 : **Postman**, 브라우저 F12, curl
 
-## 4. 오늘의 실습 순서
-
-```
-단계 1      단계 2·3     단계 4      단계 5    단계 6    단계 7      단계 8
-첫 API      내 정보      Postman     조회      등록      수정·삭제    화면 연결
-/api/hello  비밀번호?    로그인화면? GET·404   POST·201  PATCH·DELETE fetch
-            ⚠ 문제        ⚠ 문제
-```
-
-⚠ = **일부러 만나는 문제** → 그 자리에서 개념을 배우고 고친다.
-
-## 5. 화면과 데이터 — @Controller vs @RestController
+## 3. 화면과 데이터 — @Controller vs @RestController
 
 같은 "회원 목록"인데 응답이 두 가지다.
 
@@ -2970,7 +2743,7 @@ JSON 읽는 법
 - `[ ]` 배열 : 여러 개를 나열
 - 값 : `"USER"`, `3`, `true`, `null`
 
-## 6. 첫 번째 API (단계 1)
+## 4. 첫 번째 API (단계 1)
 
 `controller` 폴더에 `MemberApiController.java` 를 생성한다.
 
@@ -3006,7 +2779,7 @@ GET /api/hello
 > 화면 대신 글자(JSON)가 그대로 나온다. 크롬에서 **Pretty-print** 를 체크하면 정렬돼 보인다.
 > 객체를 반환했을 뿐인데 JSON 이 됐다.
 
-## 7. 내 정보 API — ⚠ 비밀번호가 보인다 (단계 2)
+## 5. 내 정보 API — ⚠ 비밀번호가 보인다 (단계 2)
 
 6주차 `/mypage` 와 같은 방법으로 만들어 본다.
 
@@ -3035,7 +2808,7 @@ student1 로 로그인하고 `/api/me` 에 접속하면 —
 | 숫자 4자리 아무거나 | 10⁴ = 1만 → 약 2초 이내 |
 | 대·소문자 + 숫자 + 기호 8자리 | 95⁸ ≈ 6.6 × 10¹⁵ → 수만 년 |
 
-## 8. 응답 DTO (단계 3)
+## 6. 응답 DTO (단계 3)
 
 **왜 비밀번호까지 나갔을까?**
 
@@ -3085,7 +2858,7 @@ GET /api/me  (Basic 인증 student1)
 
 > `record` 는 자바 16 이후 지원 — 클래스를 간결하게 쓸 수 있다.
 
-## 9. Postman 테스트 — ⚠ 로그인 화면이 온다 (단계 4)
+## 7. Postman 테스트 — ⚠ 로그인 화면이 온다 (단계 4)
 
 **Postman** 은 API 를 호출해 보는 프로그램이다. 외부 앱처럼 요청을 보낼 수 있다.
 (무료, 가입 없이 실행 가능 / 없다면 제공 화면 + F12 네트워크 탭으로 대체)
@@ -3100,7 +2873,7 @@ Authorization 을 **No Auth** 로 두고 `/api/me` 를 호출하면 본문에 **
 
 > 서버는 브라우저와 앱을 구분하지 않는다. 그럼 Postman 은 무엇으로 "나"를 증명할까?
 
-## 10. 세션과 Basic 인증
+## 8. 세션과 Basic 인증
 
 | 브라우저 (화면) | 앱 · Postman (API) |
 | --------------- | ------------------ |
@@ -3120,7 +2893,7 @@ Authorization 을 **No Auth** 로 두고 `/api/me` 를 호출하면 본문에 **
 
 > 302 와 401 을 나누는 기준은 **주소(`/api/`)** 다.
 
-## 11. API 보안 설정 (단계 4)
+## 9. API 보안 설정 (단계 4)
 
 `SecurityConfig.java` 의 `.rememberMe(...)` 뒤에 추가한다.
 (주의 : 앞 줄 끝의 `;` 를 지우고 이어서 작성)
@@ -3143,7 +2916,7 @@ GET /api/me  (Basic student1)   → 200   {"id":1,"username":"student1","name":"
 
 브라우저(로그인 상태)도 그대로 200 이다. 화면 페이지는 여전히 로그인 화면으로 이동한다.
 
-## 12. REST 주소 규칙
+## 10. REST 주소 규칙
 
 6주차는 화면이라 **GET 과 POST만** 쓸 수 있었다.
 7주차는 **주소에 대상만 적고, 할 일은 HTTP 메서드**로 나타낸다.
@@ -3159,7 +2932,7 @@ GET /api/me  (Basic student1)   → 200   {"id":1,"username":"student1","name":"
 > 같은 주소라도 **메서드가 다르면 다른 일**이다.
 > PATCH 는 일부 수정, PUT 은 전체 교체 — 오늘은 권한만 바꾸니 **PATCH**.
 
-## 13. 상태 코드
+## 11. 상태 코드
 
 6주차 화면은 성공·실패를 눈으로 확인해야 했다.
 7주차 응답은 **상태 코드 + 헤더 + 본문**이라 숫자로 상태를 알 수 있다.
@@ -3184,7 +2957,7 @@ ResponseEntity.badRequest().body(error)  // 400
 ResponseEntity.notFound().build()        // 404
 ```
 
-## 14. 관리자 API — 조회 (단계 5)
+## 12. 관리자 API — 조회 (단계 5)
 
 `MemberService` 에 추가
 
@@ -3237,7 +3010,7 @@ GET /api/admin/members       (student1) : 403
 > `/api/admin/**` 규칙이 없다면 student1 도 회원 목록을 **200** 으로 받아 간다.
 > 권한 변경은 `@PreAuthorize` 가 403 으로 막는다 — **이중 잠금**(6주차).
 
-## 15. 관리자 API — 등록 (단계 6)
+## 13. 관리자 API — 등록 (단계 6)
 
 ```java
 @PostMapping // 회원 등록 : POST /api/admin/members  (본문 JSON → MemberForm)
@@ -3278,7 +3051,7 @@ POST "role":"ADMIN" 추가  : 201  {"id":6,"username":"sneaky","name":"몰래","
 > `role` 을 몰래 넣어도 **USER** 다 — `MemberForm` 에 `role` 필드가 없기 때문이다(5주차 DTO 의 효과).
 > DB 확인 : 비밀번호는 `$2a$10$...` 로 저장된다.
 
-## 16. 관리자 API — 수정·삭제 (단계 7)
+## 14. 관리자 API — 수정·삭제 (단계 7)
 
 `model/dto` 에 `RoleRequest.java` 를 생성한다.
 
@@ -3333,7 +3106,7 @@ public ResponseEntity<Void> delete(@PathVariable Long id) {
 
 > 화면이든 API 든 결국 **같은 서비스를 호출**하므로 같은 규칙이 적용된다.
 
-## 17. 화면에서 API 사용하기 (단계 8)
+## 15. 화면에서 API 사용하기 (단계 8)
 
 기존 `AdminController.java` 에 추가한다.
 
@@ -3393,22 +3166,6 @@ GET   /api/admin/members/9999    404   (본문 없음)
 | Postman | 요청마다 **아이디·비밀번호(Basic 인증)** 를 직접 실어 보냄 | 같은 API, 같은 결과 |
 
 > 같은 API, **인증 방법만 다르다.**
-
-## 18. 전체 테스트 & 오류 해결
-
-처음부터 다시 : `/api/hello` → `/api/me` → 관리자 API → student1 403 → 제공 화면
-
-| 증상 | 원인 → 해결 |
-| ---- | ----------- |
-| 415 Unsupported Media Type | Body 를 raw → **JSON** 으로 안 보냄 |
-| 400 JSON parse error | 따옴표, 쉼표, 괄호 확인 |
-| 405 Method Not Allowed | 메서드가 다름 (PUT ↔ PATCH), 주소가 다름 (`/{id}` ↔ `/{id}/role`) |
-| Postman 에 로그인 HTML | 단계 4 보안 설정 누락 |
-| 401 / 403 | Authorization 미설정·비밀번호 오류 / USER 로 관리자 API |
-| 제공 화면에서 변경·삭제가 403 | `csrf.ignoringRequestMatchers("/api/**")` 누락 |
-| JSON 에 password | 엔티티 그대로 반환 → `MemberResponse.from()` |
-
-> 참고 : 개발 중에는 오류 JSON 에 `trace`(서버 내부 정보)가 같이 나온다 → 실서비스에서는 숨겨야 한다.
 
 ## 수업에서 확인한 것 정리
 
@@ -3600,25 +3357,7 @@ DELETE 없는 회원           : 400  {"error":"회원이 존재하지 않습니
 | 11주차 | 특강·스터디 모집글(정원) + 포스터 이미지 첨부 + 신청 바구니 |
 | 12~14주차 | 실시간 알림, 선착순 신청, 메일·만료 |
 
-## 1. 웹 트렌드 — 게시판
-
-게시판은 거의 모든 웹 서비스에 있는 **필수 기능**이다. (공지사항, 자유게시판, Q&A, 리뷰, 커뮤니티)
-기본 기능은 **CRUD** — Create(쓰기), Read(읽기), Update(수정), Delete(삭제) 이다.
-
-게시판에 꼭 필요한 것
-
-- **누가 썼는지** (작성자)
-- **내 글만 고칠 수 있는지** (권한)
-- **없는 글을 열면** 안내 화면이 나오는지 (404)
-
-| 서비스 | 게시판 모습 | 특징 |
-| ------ | ----------- | ---- |
-| 에브리타임 | 학교별 자유게시판 | 익명·실명 선택, 신고 기능 |
-| 네이버 카페 | 카페별 여러 게시판 | 등급별 쓰기 권한 |
-| GitHub Issues | 저장소별 이슈 | 작성자·담당자, 상태(열림/닫힘) |
-| **우리 포트폴리오** | 게시판 (오늘) | 작성자 연결, **본인 글만 수정·삭제** |
-
-## 2. 게시판 보안
+## 1. 게시판 보안
 
 게시판의 대표적인 위협은 **무단 글 수정·삭제**다. 주소의 **번호만 바꿔서** 남의 글에 접근한다.
 7주차에 본 **OWASP A01 접근 제어 실패**와 같은 유형이다.
@@ -3637,18 +3376,7 @@ DELETE 없는 회원           : 400  {"error":"회원이 존재하지 않습니
 | 6주차 | 역할(ROLE) | 관리자인가요? | USER → 관리자 페이지 **403** |
 | **9주차** | **주인(작성자)** | **이 글을 쓴 사람인가?** | 남의 글 수정 → **403** |
 
-## 3. 오늘의 실습 순서
-
-```
-단계 1       단계 2        단계 3·4         단계 5           단계 6
-제공 화면 →  글 엔티티  →  글쓰기·목록  →   수정·삭제    →   본인 확인
-복사         (작성자 연결)  ·상세 보기       ⚠ 남의 글도      (서버가 글의
-                                            고쳐진다!         주인을 확인)
-```
-
-⚠ = **일부러 만나는 문제** → 그 자리에서 원인을 알고 고친다.
-
-## 4. 제공 화면과 컨트롤러의 약속
+## 2. 제공 화면과 컨트롤러의 약속
 
 제공 코드를 먼저 복사한다. `pom.xml` 은 그대로 두고 **자바 코드만** 작성한다.
 
@@ -3671,7 +3399,7 @@ DELETE 없는 회원           : 400  {"error":"회원이 존재하지 않습니
 | `board/detail.html` | `GET /board/{id}` | `post` (글 1개) |
 | `board/form.html` | `GET /board/write`, `/board/{id}/edit` | `postForm` (입력값), `postId` (수정일 때), `error` |
 
-## 5. 게시판 = CRUD
+## 3. 게시판 = CRUD
 
 게시판의 4가지 기능은 **JPA 리포지토리가 메서드 수준에서 이미 모두 제공**한다.
 
@@ -3694,7 +3422,7 @@ DELETE 없는 회원           : 400  {"error":"회원이 존재하지 않습니
 - 목록·상세 : **누구나** (GET)
 - 쓰기·수정·삭제 : **로그인한 사람** (폼 → POST)
 
-## 6. 글 엔티티 — Post.java (단계 1)
+## 4. 글 엔티티 — Post.java (단계 1)
 
 `model/domain` 폴더에 `Post.java` 를 만든다. 4주차 `TestDB`, 5주차 `Member` 와 같은 방식이고,
 **작성자 연결(`@ManyToOne`)만 새로 등장**한다.
@@ -3775,7 +3503,7 @@ Hibernate: alter table posts add constraint FK... foreign key (member_id) refere
 - `@JoinColumn(name = "member_id")` : DB 에 생길 외래 키 **컬럼 이름**
 - `fetch = FetchType.LAZY` : 연결된 회원 객체를 **바로 읽지 않고, 필요할 때 가져온다** (불필요한 조회 감소)
 
-## 7. 글쓰기 준비 — PostForm, PostRepository (단계 2)
+## 5. 글쓰기 준비 — PostForm, PostRepository (단계 2)
 
 `model/dto` 에 `PostForm.java`, `model/repository` 에 `PostRepository.java` 를 만든다.
 
@@ -3802,7 +3530,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 | 받지 않는 값 | `role` (권한) | **`author` (작성자)** |
 | 막는 것 | 권한 조작 | **작성자 바꿔치기** (남의 이름으로 글쓰기) |
 
-## 8. 글쓰기 서비스 — PostService (단계 2)
+## 6. 글쓰기 서비스 — PostService (단계 2)
 
 `model/service` 에 `PostService.java` 를 만든다. 글쓰기 순서는 **① 검사 → ② 작성자 찾기 → ③ 저장**이다.
 
@@ -3845,7 +3573,7 @@ public class PostService {
 - `Sort.by(Sort.Direction.DESC, "id")` : 번호 **큰 순서** = 최신 글이 위로
 - `username` 은 화면이 아니라 **로그인 정보(`Principal`)** 에서 온다 → 작성자를 속일 수 없다
 
-## 9. 게시판 컨트롤러 — BoardController (단계 2)
+## 7. 게시판 컨트롤러 — BoardController (단계 2)
 
 `controller` 에 `BoardController.java` 를 만든다.
 
@@ -3919,7 +3647,7 @@ public class BoardController {
 
 ![제목을 비우고 등록](docs/images/week9-empty-error.png)
 
-## 10. 상세 보기 (단계 3)
+## 8. 상세 보기 (단계 3)
 
 `PostService` 에 추가 (import : `org.springframework.http.HttpStatus`, `org.springframework.web.server.ResponseStatusException`)
 
@@ -3957,7 +3685,7 @@ public String detail(@PathVariable Long id, Model model) {
 
 ![없는 글 404](docs/images/week9-404.png)
 
-## 11. 수정 · 삭제 (단계 4)
+## 9. 수정 · 삭제 (단계 4)
 
 ### 서비스 — JPA 의 변경 감지(Dirty Checking)
 
@@ -4053,7 +3781,7 @@ public String delete(@PathVariable Long id) {
 6주차 관리자 페이지와 **똑같은 문제**다. **버튼은 숨겼지만, 서버는 확인하지 않았다.**
 → 서버는 무엇을 확인해야 할까?
 
-## 12. 본인 확인 (단계 5)
+## 10. 본인 확인 (단계 5)
 
 서버가 확인할 것 : **"로그인한 사람 = 글쓴이?"** → 다르면 `AccessDeniedException` → **403 화면**
 
@@ -4140,19 +3868,6 @@ private boolean isAdmin() { // 로그인한 사람이 관리자(ROLE_ADMIN)인�
 
 > **화면(버튼 숨김) + 서비스(본인 확인) = 이중 확인.**
 > 화면만 막으면 주소로 뚫리고, 서버만 막으면 사용자가 눌러 보고 나서야 403 을 만난다.
-
-## 13. 전체 테스트 & 오류 해결
-
-처음부터 다시 : 비로그인 목록 → 글쓰기 → 수정 → 남의 글 403 → 관리자 삭제
-
-| 증상 | 원인 → 해결 |
-| ---- | ----------- |
-| 게시판 목록이 로그인 화면으로 | `/board` **permitAll 누락** (단계 2) |
-| 글쓰기 저장 시 403 | 폼에 `th:action` 대신 `action` 사용 → **CSRF** (5주차) |
-| `/board/write` 가 누구에게나 열림 | `/board/**` 로 너무 넓게 허용 → **`{id:\d+}`** 사용 |
-| 글 제목 클릭 시 404 화면 | 상세(단계 3) 미구현, 또는 없는 번호 |
-| 남의 글이 수정됨 | **`checkWriter()` 누락** (단계 5) |
-| 글 쓴 회원을 관리자가 삭제하면 500 | **외래 키**(단계 1) 때문 → 10주차에 해결. 지금은 그 회원의 글을 먼저 삭제 |
 
 ## 수업에서 확인한 것 정리
 
@@ -4334,50 +4049,7 @@ public String myPosts(Principal principal, Model model) {
 | 11주차 | 특강·스터디 모집글(정원) + 포스터 이미지 첨부 + 신청 바구니 |
 | 12~14주차 | 실시간 알림, 선착순 신청, 메일·만료 |
 
-## 1. 웹 트렌드 — 페이징 · 검색 · 댓글
-
-### 페이징
-
-글이 1만 개라면? 한 번에 다 보내면 **화면도 느리고 서버도 힘들다.**
-→ 필요한 만큼만 **나눠서** 보여 준다 = **페이징**
-
-| 방식 | 예 | 장점 | 단점 |
-| ---- | -- | ---- | ---- |
-| **페이지 번호 (오늘)** | 네이버 검색 결과, 게시판 | 원하는 위치로 바로 이동 | 클릭이 필요 |
-| 더보기 버튼 | 유튜브 댓글 | 간단, 흐름 유지 | 중간 위치로 이동 어려움 |
-| 무한 스크롤 | 인스타그램, 쇼츠 | 끊김 없이 계속 보기 | 끝을 알기 어렵고 다시 찾기 어려움 |
-
-### 검색
-
-글이 많아질수록 사람들은 목록보다 **검색**으로 찾는다. 규모에 따라 방법이 다르고, **검색 결과에도 페이징이 필요하다.**
-
-| 방법 | 쓰는 곳 | 장점 | 단점 |
-| ---- | ------- | ---- | ---- |
-| **`LIKE '%검색어%'` (오늘)** | 작은 게시판, 관리자 화면 | SQL 한 줄, 바로 사용 | 글이 아주 많으면 느림 |
-| 전문 검색 (FULLTEXT) | 중간 규모 게시판 | 단어 단위로 빠르게 | 한글 설정이 필요 |
-| 검색 엔진 (Elasticsearch) | 쇼핑몰, 포털, 대형 커뮤니티 | 빠르고 똑똑한 검색 | 서버를 따로 운영 |
-
-### 댓글
-
-글에 대한 대화가 일어나는 곳이다. 서비스마다 **누가 썼는지, 누가 지울 수 있는지, 글이 지워지면 댓글은?** 의 규칙이 있다.
-
-| 서비스 | 댓글 모습 | 삭제 규칙 |
-| ------ | --------- | --------- |
-| 유튜브 | 좋아요 · 고정 댓글, 답글 | 본인, 채널 주인 |
-| 에브리타임 | 익명 번호(익명1, 익명2), 대댓글 | 본인, 신고 누적 시 숨김 |
-| 네이버 뉴스 | 작성자 일부 공개, 댓글 이력 | 본인, 운영 정책 |
-| **우리 게시판 (오늘)** | 작성자 이름, 작성 시간 | **본인 또는 관리자** (9주차 규칙 그대로) |
-
-## 2. 오늘의 실습 순서
-
-```
-단계 0          단계 1        단계 2         단계 3·4          단계 5·6
-제공 화면 복사 → 페이징     →  검색       →  댓글 쓰기·삭제 →  삭제 정리
-테스트 글 105개  ⚠ 글이 너무                               ⚠ 댓글 달린 글 삭제 500
-                   많다                                     ⚠ 글 쓴 회원 삭제 500
-```
-
-## 3. 제공 화면과 컨트롤러의 약속 (단계 0)
+## 1. 제공 화면과 컨트롤러의 약속 (단계 0)
 
 `10주차_제공코드` 폴더의 파일을 **9주차 화면 위에 덮어쓴다.** 덮어써도 지금 상태 그대로 동작하고,
 페이지 번호·댓글 영역은 **컨트롤러가 값을 넘겨줄 때** 나타난다.
@@ -4424,7 +4096,7 @@ FROM seq;
 
 → 보는 건 위쪽 10개뿐인데 나머지는 낭비다. **10개씩 나눠서 꺼내 보자.**
 
-## 4. 페이징 개념 — Pageable 과 Page
+## 2. 페이징 개념 — Pageable 과 Page
 
 스프링이 준비해 둔 페이징 도구 두 가지
 
@@ -4441,7 +4113,7 @@ FROM seq;
 
 > **OFFSET** = "앞에서 몇 개를 **건너뛸지**". OFFSET 은 `page × 10` 이다.
 
-## 5. 페이징 적용 (단계 1)
+## 3. 페이징 적용 (단계 1)
 
 ### ① 서비스 — PostService
 
@@ -4528,7 +4200,7 @@ select count(p1_0.id) from posts p1_0                                           
 | 알 수 있는 것 | 전체 개수, 전체 페이지 수 | 다음 페이지가 있는지만 |
 | 어울리는 화면 | **페이지 번호** | 더보기, 무한 스크롤 |
 
-## 6. 검색 개념 — JPQL
+## 4. 검색 개념 — JPQL
 
 "스터디" 가 들어간 글을 찾으려면?
 
@@ -4545,7 +4217,7 @@ JPA 가 MySQL 용 SQL 로 바꿔서 보낸다 (PostgreSQL 등에도 호환).
 | 메서드 이름 (5 · 9주차) | `findByTitleContaining(...)` | 필드 | 조건이 길면 읽기 어려움 |
 | **JPQL (오늘)** | `SELECT p FROM Post p WHERE p.title LIKE ...` | **엔티티 · 필드** | 조건이 길어도 한눈에 |
 
-## 7. 검색 적용 (단계 2)
+## 5. 검색 적용 (단계 2)
 
 ### ① 리포지토리 — PostRepository
 
@@ -4662,7 +4334,7 @@ DB 입장에서 `' OR 1=1 --` 는 그냥 **11글자짜리 문자열 값**이다.
 
 ![SQL 인젝션 시도 → 0개](docs/images/week10-search-injection.png)
 
-## 8. 글과 댓글
+## 6. 글과 댓글
 
 댓글은 **어느 글에, 누가** 썼는지 알아야 한다. 댓글 기준으로 **둘 다 N : 1** 이다.
 
@@ -4678,7 +4350,7 @@ DB 입장에서 `' OR 1=1 --` 는 그냥 **11글자짜리 문자열 값**이다.
 | 쓰기 주소 | `POST /board/write` | `POST /board/3/comments` |
 | 삭제 규칙 | 본인 또는 관리자 | 본인 또는 관리자 (같음) |
 
-## 9. 댓글 엔티티 — Comment.java (단계 3)
+## 7. 댓글 엔티티 — Comment.java (단계 3)
 
 `model/domain` 에 `Comment.java` 를 만든다.
 
@@ -4735,7 +4407,7 @@ select ... from member where id=?                ← 이름을 쓸 때
 | 기본값 | `@OneToMany` | **`@ManyToOne`** → 그래서 직접 LAZY 로 바꾼다 |
 | 장점 / 단점 | 안 쓰는 데이터는 안 꺼냄 / 쓸 때마다 SQL (→ N+1) | 코드가 단순 / 안 쓰는 글 · 회원까지 매번 조회 |
 
-## 10. 댓글 리포지토리 · 서비스 · 컨트롤러 (단계 3)
+## 8. 댓글 리포지토리 · 서비스 · 컨트롤러 (단계 3)
 
 ### CommentRepository
 
@@ -4839,7 +4511,7 @@ public String detail(@PathVariable Long id, Model model) {
 }
 ```
 
-> `comments` 를 넘기는 순간 → 제공 화면(`detail.html`)에 **댓글 영역이 나타난다** (3장의 약속).
+> `comments` 를 넘기는 순간 → 제공 화면(`detail.html`)에 **댓글 영역이 나타난다** (제공 화면과 컨트롤러의 약속).
 
 ### 코드 돋보기 : POST 다음엔 redirect (PRG 패턴)
 
@@ -4875,7 +4547,7 @@ public String detail(@PathVariable Long id, Model model) {
 
 ![빈 댓글 오류](docs/images/week10-comment-error.png)
 
-## 11. 댓글 삭제 (단계 4)
+## 9. 댓글 삭제 (단계 4)
 
 ### ① 서비스 — CommentService 에 추가
 
@@ -4951,7 +4623,7 @@ public String delete(@PathVariable Long postId, @PathVariable Long id) {
 - `comments` 의 `post_id` 가 **이 글을 가리키고 있다**
 - 9주차에 미뤄 둔 **"글 쓴 회원 삭제 500"** 과 같은 원인이다
 
-## 12. 연관 데이터 삭제
+## 10. 연관 데이터 삭제
 
 외래 키 = "이 댓글은 **있는** 글 것". 가리키는 데이터가 있으면 → **DB 가 삭제를 거부**한다 (**참조 무결성**).
 
@@ -4984,7 +4656,7 @@ public String delete(@PathVariable Long postId, @PathVariable Long id) {
 | `orphanRemoval = true` | 엔티티 | 글의 목록에서 빠진 댓글도 삭제 |
 | `ON DELETE CASCADE` | DB 외래 키 | DB 가 직접 지움 (JPA 는 모름) |
 
-## 13. 글 삭제 정리 (단계 5)
+## 11. 글 삭제 정리 (단계 5)
 
 `Post.java` 에 추가한다. (import : `java.util.ArrayList`, `java.util.List`, `lombok.EqualsAndHashCode`, `lombok.ToString`)
 
@@ -5032,7 +4704,7 @@ Hibernate: delete from posts where id=?      ← 그다음 글
 
 → 회원은 함께 지우면 안 된다. **500 대신 안내 메시지로 막아 보자.**
 
-## 14. 회원 삭제 정리 (단계 6)
+## 12. 회원 삭제 정리 (단계 6)
 
 ### ① 리포지토리 — PostRepository, CommentRepository 에 각각 추가
 
@@ -5093,7 +4765,7 @@ DELETE /api/admin/members/4  (admin)
 | 예외 | DB 오류 → 스프링이 모르는 오류 | `IllegalArgumentException` |
 | 상태 코드 | 500 = 서버 잘못 | **400 = 요청 잘못** (7주차 예외 처리) |
 
-## 15. 코드 돋보기 : N+1 문제
+## 13. 코드 돋보기 : N+1 문제
 
 목록 1페이지를 열 때 **글마다 "댓글 수"** 를 그리면?
 
@@ -5113,22 +4785,6 @@ DELETE /api/admin/members/4  (admin)
 | fetch join | 글과 댓글을 한 번에 |
 | `@BatchSize` | `post_id IN (...)` 으로 묶어서 |
 | 댓글 수 컬럼 | 숫자를 저장해 두고 그대로 |
-
-## 16. 전체 테스트 & 오류 해결
-
-처음부터 다시 : 페이지 이동 → 검색 → 댓글 쓰기 · 삭제 → 댓글 달린 글 삭제 → 회원 삭제
-
-| 증상 | 원인 → 해결 |
-| ---- | ----------- |
-| 페이지 번호가 안 보임 | 컨트롤러에서 `page` 를 안 넘김 (단계 1) |
-| 2페이지를 누르면 같은 글 | page 는 0 부터 — `PageRequest.of(page, ...)` 확인 |
-| 검색 2페이지에서 전체 글이 나옴 | 컨트롤러에서 `keyword` 를 안 넘김 (단계 2) |
-| 서버가 안 켜짐 : `Could not resolve root entity 'posts'` | **JPQL 은 엔티티 이름** (`posts` 가 아니라 `Post`) |
-| 댓글 영역이 안 보임 | `detail()` 에서 `comments` 를 안 넘김 (단계 3) |
-| 댓글 등록 시 403 | 폼에 `th:action` 대신 `action` → CSRF (5주차) |
-| 댓글 달린 글 삭제 시 500 | `cascade = CascadeType.REMOVE` 누락 (단계 5) |
-| 목록 500 : `Property or field 'comments' cannot be found` | `@OneToMany` 를 넣기 전에 list.html 주석을 풀었다 (단계 5 순서) |
-| 회원 삭제 시 500 | `existsByAuthor` 검사 누락 (단계 6) |
 
 ## 수업에서 확인한 것 정리
 
@@ -5363,63 +5019,7 @@ public String list(@RequestParam(defaultValue = "0") int page,
 | 13주차 | 마지막 1자리 동시 신청 (동시성, 선착순) |
 | 14주차 | 확정 메일, 오래된 바구니 비우기 (스케줄링) |
 
-## 1. 웹 트렌드 — 파일 업로드 · 장바구니 · 트랜잭션
-
-### 파일 업로드
-
-글자뿐 아니라 **이미지 · 파일**도 올린다. (프로필 사진, 중고 거래 사진, 과제 제출, 포스터)
-대신 파일은 글자보다 **크고 위험하다.**
-
-- 큰 파일 → 저장 비용(공간 · 시간)을 잡아먹는다
-- 다양한 악성 파일 → 해킹에 악용
-- 그래서 추가 설정이 필요하다 : **크기 제한 · 형식 검사 · 이름 바꾸기**
-
-| 저장 위치 | 예 | 장점 | 단점 |
-| --------- | -- | ---- | ---- |
-| **서버 폴더 (오늘)** | 작은 사이트, 학교 과제 | 바로 구현 | 서버를 여러 대로 늘리면 파일이 흩어짐 |
-| DB 에 통째로 (BLOB) | 작은 첨부 파일 | 글과 함께 백업 | DB 가 무거워진다 |
-| 클라우드 저장소 (Amazon S3) | 인스타그램, 쇼핑몰 | 용량 걱정 없음, 빠른 전송(CDN) | 비용, 설정 |
-
-### 장바구니 · 수강신청
-
-쇼핑몰 장바구니, 대학 **수강신청 장바구니**와 같은 기능이다.
-
-- 로그인 전 : 브라우저 · 세션에 보관
-- 로그인 후 : DB 에 보관 → 휴대폰 · PC 어디서나 같은 장바구니
-- **담을 때는 자리가 있었는데, 확정할 때는?** → 그사이 다른 사람이 신청했을 수 있다 → **확정 순간 다시 확인**
-
-| 보관 위치 | 언제 사라지나 | 다른 기기에서 | 쓰는 곳 |
-| --------- | ------------- | ------------- | ------- |
-| 쿠키 · 브라우저 저장소 | 사용자가 지울 때 | 안 보임 | 비로그인 장바구니 |
-| **세션 (오늘)** | 로그아웃 · 30분 동안 요청 없을 때 | 안 보임 | 잠깐 담아 두는 바구니 |
-| DB | 사용자가 뺄 때 | 보임 | 대형 쇼핑몰, 수강신청 |
-
-### 트랜잭션
-
-대표적인 예는 **계좌 이체 = 출금 + 입금** 이다. 출금만 되고 입금이 실패하면? → **돈이 사라진다.**
-그래서 **둘 다 성공하거나, 둘 다 없던 일로** 해야 한다. 이 **"한 묶음"** 을 **트랜잭션**이라고 한다.
-
-| 서비스 | 한 묶음으로 처리할 작업 | 하나라도 실패하면 |
-| ------ | ----------------------- | ----------------- |
-| 은행 이체 | 내 계좌 출금 + 상대 계좌 입금 | 출금도 취소 |
-| 쇼핑몰 결제 | 주문 저장 + 재고 차감 + 포인트 사용 | 주문 전체 취소 |
-| 공연 예매 | 좌석 2장 확보 + 결제 | 1장만 잡히지 않는다 |
-| **우리 신청기 (오늘)** | **바구니의 모집글 3개 신청** | **3개 모두 취소** |
-
-> 오늘의 묶음 : **신청 확정** = (신청 내역 저장 + 남은 자리 줄이기) × 바구니의 모집글 수
-
-## 2. 오늘의 실습 순서
-
-```
-단계 0        단계 1          단계 2            단계 3           단계 4             단계 5
-제공 코드 → 모집글       →  포스터 업로드  →  신청 바구니  →  신청 확정       →  @Transactional
-복사         (정원,           ⚠ 사진이          (세션)           ⚠ 일부만            로 해결
-             남은 자리)        안 올라간다                         신청된다
-```
-
-⚠ = **일부러 만나는 문제** → 그 자리에서 원인을 알고 고친다. 마무리는 **전체 테스트**.
-
-## 3. 제공 코드와 컨트롤러의 약속 (단계 0)
+## 1. 제공 코드와 컨트롤러의 약속 (단계 0)
 
 `11주차_제공코드` 폴더의 파일을 복사한다.
 
@@ -5445,7 +5045,7 @@ public String list(@RequestParam(defaultValue = "0") int page,
 > 제공 화면은 컨트롤러가 값을 넘겨줄 때만 그 영역을 보여 준다 (예 : `enrollments` 가 없으면 "내 신청 내역" 카드가 안 보인다).
 > 그래서 단계마다 덮어쓰지 않아도, 컨트롤러를 완성해 가면 화면이 하나씩 살아난다.
 
-## 4. 게시글 → 모집글
+## 2. 게시글 → 모집글
 
 **새 테이블을 만들지 않고 `Post` 를 확장**한다.
 
@@ -5460,7 +5060,7 @@ public String list(@RequestParam(defaultValue = "0") int page,
 | `applied_count` 신청 인원 | 0 | 0 → 신청마다 +1 | `int` (기본 0) |
 | `poster_file` 포스터 | null | `3f84…c2.png` | `String` (**파일 이름만**) |
 
-## 5. 모집글 (단계 1)
+## 3. 모집글 (단계 1)
 
 ### ① 엔티티 — Post.java
 
@@ -5561,7 +5161,7 @@ private void validate(PostForm form) {
 
 → 모집글에 **포스터 이미지**를 붙이자.
 
-## 6. 파일 업로드 개념 — multipart 와 MultipartFile
+## 4. 파일 업로드 개념 — multipart 와 MultipartFile
 
 - 지금까지 form 은 **글자만** 전송했다
 - 파일 업로드는 form 에 **`enctype="multipart/form-data"`** → 글자와 파일을 **조각(part)** 으로 나눠 함께 보낸다
@@ -5575,7 +5175,7 @@ private void validate(PostForm form) {
 | `getContentType()` | 브라우저가 붙인 종류 | `image/png` (**바꿀 수 있음**) |
 | `getSize()` · `getInputStream()` | 크기 · 파일 내용 | 29862 바이트 |
 
-## 7. 포스터 업로드 (단계 2)
+## 5. 포스터 업로드 (단계 2)
 
 ### ① 폼 · 서비스 — PostForm, PostService
 
@@ -5715,41 +5315,7 @@ poster.addEventListener('change', () => {
 
 ![413 화면](docs/images/week11-413.png)
 
-### 코드 돋보기 : 업로드 요청의 실제 모습
-
-크롬이 실제로 보낸 요청 (줄임)
-
-```
-POST /board/write HTTP/1.1
-Content-Type: multipart/form-data; boundary=----WebKit…Sk6h   ← 구분선
-Content-Length: 30990
-
-------WebKit…Sk6h
-Content-Disposition: form-data; name="_csrf"                  ← CSRF 토큰
-S-ntCddhfWNMqcaBicu6aHOl…
-------WebKit…Sk6h
-Content-Disposition: form-data; name="title"                  ← 글자 조각
-스프링 부트 스터디원 모집
-   … content, capacity(5) 조각 …
-------WebKit…Sk6h
-Content-Disposition: form-data; name="poster"; filename="포스터_스프링스터디.png"
-Content-Type: image/png                                       ← 파일 조각
-\x89PNG\r\n\x1a\n … (29,862 바이트)
-------WebKit…Sk6h--                                           ← 끝
-```
-
-- **boundary(구분선)** 사이에 조각이 하나씩, 첫 조각이 **CSRF 토큰**
-- `filename` · `Content-Type` 은 **보내는 쪽이 적는 글자** → FileStore 가 파일 내용(`89 50 4E 47`)을 직접 확인한다
-
-**크기 제한은 겹으로**
-
-| 어디서 | 무엇으로 | 넘으면 |
-| ------ | -------- | ------ |
-| ① 브라우저 | form.html 자바스크립트 (`file.size`) | 알림 — **우회 가능, 안내용** |
-| ② 스프링 : 파일 1개 | `max-file-size=5MB` | 413 (7MB 사진) |
-| ③ 스프링 : 요청 전체 | `max-request-size=10MB` | 413 (합계 10MB 초과) |
-
-## 8. 바구니는 어디에? — 세션
+## 6. 바구니는 어디에? — 세션
 
 - **세션** (5주차 로그인에서 이미 쓰고 있다)
   - **서버 메모리**에 사용자마다 보관함 1개
@@ -5764,7 +5330,7 @@ Content-Type: image/png                                       ← 파일 조각
 | **신청 내역 (오늘)** | **DB (enrollments)** | 오래 남고, 정원 계산에 쓴다 |
 | 남은 자리 | DB 에서 계산 | 다른 사람 신청으로 계속 바뀐다 |
 
-## 9. 신청 바구니 (단계 3)
+## 7. 신청 바구니 (단계 3)
 
 ### ① 서비스 — PostService
 
@@ -5868,28 +5434,7 @@ public class CartController {
 
 ![신청 바구니](docs/images/week11-cart.png)
 
-### 코드 돋보기 : 세션의 실제
-
-개발자 도구 → Application → Cookies
-
-```
-브라우저 쿠키   JSESSIONID = D3AD800A…   HttpOnly   만료 : 세션(브라우저 닫으면)
-        ↓ 요청마다 자동으로 함께 감
-서버 메모리     세션 D3AD800A… → SPRING_SECURITY_CONTEXT   ← 5주차 로그인 정보
-                               cart = [214, 215, 216]     ← 오늘 담은 모집글 번호
-```
-
-**세션 vs DB 바구니** (실무에서 고르는 기준)
-
-| 구분 | **세션 바구니 (오늘)** | DB 바구니 |
-| ---- | ---------------------- | --------- |
-| 보관 | 서버 메모리 | 테이블 (`cart_items`) |
-| 사라지는 때 | 로그아웃, 30분 동안 요청 없음, **서버 재시작** | 사용자가 뺄 때 |
-| 휴대폰 · PC | 따로 | 같은 바구니 |
-| 서버 여러 대 | 서버마다 세션이 달라 공유 장치 필요 (Redis 세션 등) | 문제없음 |
-| 어울리는 곳 | 짧게 쓰는 임시 목록 | 쇼핑몰 장바구니, 수강신청 |
-
-## 10. 신청 확정의 흐름
+## 8. 신청 확정의 흐름
 
 모집글 하나마다 할 일 (**실제 DB 에 2번 기록**)
 
@@ -5908,7 +5453,7 @@ public class CartController {
 - 바구니에 3개(A, B, C)면 → 테이블 2개(enrollments, posts)에 **쓰기 6번**
 - **이 6번이 한 묶음이어야 한다.** 5번째에서 실패했는데 앞의 4번이 DB 에 남아 있으면 → **일부만 신청됨**
 
-## 11. 신청 확정 (단계 4)
+## 9. 신청 확정 (단계 4)
 
 ### ① 신청 엔티티 — Enrollment.java
 
@@ -6092,7 +5637,7 @@ WHERE m.username = 'admin';
 
 → **왜 B 는 취소되지 않았을까?**
 
-## 12. 코드 돋보기 : save() 마다 커밋
+## 10. 코드 돋보기 : save() 마다 커밋
 
 - 리포지토리의 `save()` 는 **혼자서 트랜잭션을 시작하고 바로 커밋**한다
 - 스프링 데이터 JPA 의 CRUD 메서드(`save`, `findById` …)는 **각자 `@Transactional`** 이 붙어 있다
@@ -6115,7 +5660,7 @@ Creating new transaction with name [...SimpleJpaRepository.findById]   ← ③ C
 | 2 | B 인원 UPDATE | ② 시작 → 커밋 | DB 에 남음 |
 | 3 | C 조회 → 마감 → 예외 | ③ (읽기만) | **앞의 커밋은 그대로** |
 
-## 13. 트랜잭션(transaction)
+## 11. 트랜잭션(transaction)
 
 **여러 작업을 하나처럼 묶는다.**
 
@@ -6132,7 +5677,7 @@ Creating new transaction with name [...SimpleJpaRepository.findById]   ← ③ C
 | **I**solation 격리성 | 동시에 해도 끼어들지 않는다 | 마지막 자리 동시 신청 → 13주차 |
 | **D**urability 지속성 | 커밋한 것은 사라지지 않는다 | 서버가 꺼져도 남는다 |
 
-## 14. @Transactional 적용 (단계 5)
+## 12. @Transactional 적용 (단계 5)
 
 `EnrollmentService.java` 의 `confirm()` 위에 **한 줄** 추가한다. (import : `org.springframework.transaction.annotation.Transactional`)
 
@@ -6186,7 +5731,7 @@ Rolling back JPA transaction on EntityManager   ← B 의 INSERT 도 취소
 > **Participating(참여)** = `save()` 에 붙은 `@Transactional` 이 "이미 바깥 트랜잭션이 있네?" 하고 **새로 만들지 않고 들어간다**
 > (기본 전파 방식 `PROPAGATION_REQUIRED`).
 
-## 15. 코드 돋보기 : 프록시와 함정
+## 13. 코드 돋보기 : 프록시와 함정
 
 스프링은 `EnrollmentService` 앞에 **대리 객체(프록시)** 를 세운다 (10주차 LAZY 의 프록시와 같은 생각).
 
@@ -6205,7 +5750,7 @@ CartController → [프록시 : 트랜잭션 시작] → EnrollmentService.confi
 
 > 오늘 `confirm()` 이 `IllegalStateException`(**RuntimeException**) 을 던지고, try-catch 를 **컨트롤러**에 둔 이유가 ① ② 다.
 
-## 16. 코드 돋보기 : 변경 감지 (Dirty Checking)
+## 14. 코드 돋보기 : 변경 감지 (Dirty Checking)
 
 트랜잭션 안에서 꺼낸 엔티티는 **JPA 가 지켜본다** → 값을 바꾸기만 해도 커밋할 때 UPDATE 가 자동으로 나간다.
 
@@ -6222,21 +5767,6 @@ postRepository.save(post); // ← @Transactional 안에서는 없어도 UPDATE �
 
 - 오늘은 읽기 쉽게 `save()` 를 남겨 둔다 → **연습 ① 신청 취소에서 빼 본다**
 - 9주차 조회수 `read()` 도 같은 원리로 줄일 수 있다
-
-## 17. 전체 테스트 & 오류 해결
-
-처음부터 다시 : 모집글 + 포스터 → 바구니 담기 · 빼기 → 확정 성공 → 정원 마감 롤백
-
-| 증상 | 원인 → 해결 |
-| ---- | ----------- |
-| 목록 500 : `Property or field 'recruit' cannot be found` | Post 를 고치기 전에 board 화면을 덮어썼다 (단계 1 순서) |
-| 모집 인원을 넣어도 일반 글 | `PostForm` 에 `capacity` 없음 또는 `setCapacity` 누락 |
-| 포스터를 골랐는데 저장 안 됨 | form 에 `enctype="multipart/form-data"` 누락 (제공 화면 확인) |
-| 포스터가 엑스박스 | `WebConfig` 누락, 또는 시큐리티 `/uploads/**` 누락 |
-| 3MB 사진이 413 | `max-file-size` 설정 누락 (기본 1MB) |
-| 바구니 담기 404 | `@RequestMapping("/cart")` · `@PostMapping("/{postId}")` 확인 |
-| 모두 신청 확정이 400 | `@PostMapping("/confirm")` 누락 → `/{postId}` 가 "confirm" 을 번호로 읽다 실패 |
-| 실패했는데 일부만 신청됨 | `@Transactional` 누락 (단계 5) → 신청테스트.sql ② 초기화 후 다시 |
 
 ## 수업에서 확인한 것 정리
 
@@ -6523,61 +6053,7 @@ DELETE /api/admin/members/2  (admin)
 | 13주차 | 마지막 1자리 동시 신청 (동시성, 선착순) |
 | 14주차 | 확정 메일, 오래된 바구니 비우기 (스케줄링) |
 
-## 1. 웹 트렌드 — 실시간 웹 · 알림
-
-### 실시간 웹
-
-**새로고침 없이 바뀌는 화면**이다. (티켓팅 · 수강신청의 남은 좌석, 배달 · 택시의 주문 상태, 채팅 · 협업 문서)
-공통점은 **서버가 먼저 브라우저에 알려 준다**는 것이다. 지금까지의 웹은 **브라우저가 물어봐야 서버가 답했다.**
-
-| 서비스 | 실시간으로 바뀌는 것 | 늦게 보이면 |
-| ------ | -------------------- | ----------- |
-| 티켓팅 · 수강신청 | 남은 좌석 | 없는 자리를 눌러 실패 |
-| 배달 앱 | 주문 접수 → 조리 → 배달 | 계속 새로고침 |
-| 메신저 · 협업 문서 | 새 메시지, 다른 사람의 커서 | 대화가 끊긴다 |
-| **우리 신청기 (오늘)** | **남은 자리, 신청 · 댓글 알림** | **마감된 모집글을 바구니에 담는다** |
-
-### 실시간을 만드는 방법 4가지
-
-| 방법 | 동작 | 장점 | 단점 |
-| ---- | ---- | ---- | ---- |
-| 폴링(Polling) | 3초마다 "바뀐 거 있어요?" | 쉽다 (기존 HTTP) | 대부분 헛걸음, 늦다 |
-| 롱 폴링 | 바뀔 때까지 서버가 답을 미룬다 | 폴링보다 빠름 | 연결을 계속 다시 맺음 |
-| SSE (Server-Sent Events) | 서버 → 브라우저 한 방향 흐름 | 간단, 자동 재연결 | 브라우저 → 서버는 따로 |
-| **WebSocket (오늘)** | **한 번 연결 → 양방향 계속** | **빠르고 가볍다** | 연결 관리 · 서버 확장 고민 |
-
-- **자주 바뀌고, 많은 사람이 봐야 하면** → WebSocket
-- **한쪽(서버 → 브라우저)만 필요하면** → SSE 도 좋은 선택 (최근 LLM 답변 스트리밍이 SSE)
-
-### 알림
-
-알림에는 두 얼굴이 있다. 실제 서비스는 **둘 다** 쓴다 (접속 중이면 화면에 띄우고, 아니면 알림함 · 앱 푸시 · 메일).
-
-| 방법 | 언제 받나 | 예 |
-| ---- | --------- | -- |
-| **화면 알림 (WebSocket, 오늘)** | 사이트를 보고 있을 때 | "OO님이 신청했습니다" 토스트 |
-| 알림함 (DB) | 다음에 접속했을 때 | 종 모양 목록, 읽음 표시 |
-| 앱 푸시 · 메일 | 사이트 밖에서도 | 14주차 확정 메일 |
-
-## 2. 오늘의 실습 순서
-
-```
-단계 0        단계 1            단계 2              단계 3                단계 4
-제공 코드 → WebSocket 켜기 → 남은 자리 보내기 → 커밋 뒤에 보내기   → 모집글 쓴 사람에게
-복사         (의존성, /ws)     ⚠ 롤백돼도           (이벤트 + 리스너)      개인 알림
-                              화면은 줄었다
-```
-
-| 파일 | 오늘 | 학생 코드 |
-| ---- | ---- | --------- |
-| `pom.xml` · `SecurityConfig` | WebSocket 의존성, `/ws` 열기 | 2곳 |
-| `SeatMessage` · `Notification` | 보낼 메시지 (record) | 새 파일 2개 (짧음) |
-| `RealtimeNotifier` | 커밋 뒤에 보내는 곳 | 새 파일 1개 |
-| `EnrollmentService` | 메시지 대신 이벤트 발행 | 몇 줄 |
-
-> 코드는 짧고, **"언제 보내느냐"** 가 오늘의 핵심이다. 마무리는 **전체 테스트 → 연습문제**.
-
-## 3. 제공 코드와 메시지 약속 (단계 0)
+## 1. 제공 코드와 메시지 약속 (단계 0)
 
 `12주차_제공코드` 폴더의 파일을 복사한다.
 
@@ -6633,7 +6109,7 @@ student1 이 바구니에 담고 신청 확정 → admin 화면의 남은 자리
 
 → **서버가 먼저 말할 수 있는 연결을 만들자.**
 
-## 4. WebSocket 과 STOMP
+## 2. WebSocket 과 STOMP
 
 ### WebSocket
 
@@ -6664,7 +6140,7 @@ WebSocket 은 **글자를 주고받는 통로일 뿐**이다. "누구에게 · �
 | `/user/queue/notifications` | **그 사람만** (로그인 아이디) | 신청 · 댓글 알림 |
 | `/app/...` | 서버 (`@MessageMapping`) | 쓰지 않음 (채팅용) |
 
-## 5. WebSocket 켜기 (단계 1)
+## 3. WebSocket 켜기 (단계 1)
 
 ### ① 의존성 — pom.xml
 
@@ -6768,7 +6244,7 @@ Sec-WebSocket-Protocol: v12.stomp
 | `http://evil.example.com` (다른 사이트) | **403** | 스프링 기본 = 같은 사이트만 |
 | (없음, 프로그램이 직접 연결) | **101** | 브라우저가 아니면 Origin 은 믿을 수 없다 |
 
-## 6. 남은 자리 보내기 (단계 2)
+## 4. 남은 자리 보내기 (단계 2)
 
 ### ① 메시지 모양 — SeatMessage.java (신규)
 
@@ -6865,7 +6341,7 @@ messagingTemplate.convertAndSend("/topic/seats", SeatMessage.from(post)); // [12
 
 → **왜 이런 일이 생길까?**
 
-## 7. 코드 돋보기 : 롤백과 메시지
+## 5. 코드 돋보기 : 롤백과 메시지
 
 같은 시나리오의 실제 순서 (단계 2, `logging.level.org.springframework.messaging.simp.broker=DEBUG`, 줄임)
 
@@ -6887,7 +6363,7 @@ JpaTransactionManager : Rolling back JPA transaction on EntityManager           
 | **실시간 메시지 (오늘)** | ✘ | **유령 "남은 자리 4"** |
 | 메일 · 외부 API (14주차) | ✘ | 확정 안 됐는데 "확정되었습니다" 메일 |
 
-## 8. 커밋 뒤에 보내기 : 이벤트
+## 6. 커밋 뒤에 보내기 : 이벤트
 
 - 서비스는 **"이런 일이 있었다"(이벤트)만 알리고**
 - 보내기는 **커밋이 끝난 뒤 다른 곳에서**
@@ -6903,7 +6379,7 @@ JpaTransactionManager : Rolling back JPA transaction on EntityManager           
 
 > ⚠ 주의 : **트랜잭션이 없으면 리스너가 실행되지 않는다** (→ 연습 ② 에서 직접 확인)
 
-## 9. 커밋 뒤에 보내기 (단계 3)
+## 7. 커밋 뒤에 보내기 (단계 3)
 
 ### ① 리스너 — RealtimeNotifier.java (신규)
 
@@ -7004,7 +6480,7 @@ eventPublisher.publishEvent(SeatMessage.from(post)); // [12주차] 단계 3 : �
 | "인원이 바뀌었다" 알리기 | `publishEvent()` | 트랜잭션 안 (쪽지만) |
 | 실시간 전송 | `RealtimeNotifier` (`@TransactionalEventListener`) | **커밋 후** |
 
-## 10. 개인 알림
+## 8. 개인 알림
 
 - 남은 자리 : **모두에게** (`/topic/seats`)
 - 신청 알림 : **모집글 쓴 사람에게만** (`/user/queue/notifications`)
@@ -7023,7 +6499,7 @@ Processing SUBSCRIBE destination=/queue/notifications-user598989ad-… session=5
 Processing SUBSCRIBE destination=/queue/notifications-user2dbd8be0-… session=2dbd8be0-… user=student1
 ```
 
-## 11. 개인 알림 (단계 4)
+## 9. 개인 알림 (단계 4)
 
 ### ① 메시지 — Notification.java (신규)
 
@@ -7130,20 +6606,6 @@ admin 이 **창을 닫았을 때** 신청이 들어오면? → 다시 접속해�
 | 위치 | 우리 서버 메모리 | 따로 띄운 서버 |
 | 서버 여러 대 | ✘ 서버마다 따로 | 모두 공유 |
 | 어울리는 곳 | 수업 · 작은 서비스 | 실제 운영 서비스 |
-
-## 12. 전체 테스트 & 오류 해결
-
-처음부터 다시 : 두 브라우저 → 신청 → 남은 자리 · 알림 → 롤백 시나리오
-
-| 증상 | 원인 → 해결 |
-| ---- | ----------- |
-| "○ 실시간 연결 안 됨" | 의존성 누락 / `WebSocketConfig` 미복사 / 시큐리티 `/ws` 누락 |
-| 서버가 안 켜짐 : `@EnableWebSocketMessageBroker` 를 못 찾음 | `pom.xml` 저장 후 Maven 다시 불러오기 |
-| 남은 자리가 안 바뀜 | 화면은 `/topic/seats` 를 구독 — 보내는 주소 오타 확인 |
-| 롤백됐는데 숫자가 줄어든다 | 서비스에서 바로 보내고 있다 → 이벤트 + 리스너 (단계 3) |
-| 이벤트를 던졌는데 아무것도 안 감 | 그 메서드에 `@Transactional` 이 없다 (트랜잭션 없으면 리스너 실행 안 됨) |
-| 알림이 모두에게 간다 | `convertAndSend` → **`convertAndSendToUser`** |
-| 알림이 아무에게도 안 간다 | 받는 사람(`to`)이 이름이 아니라 **로그인 아이디**인지 확인 |
 
 ## 수업에서 확인한 것 정리
 
@@ -7343,64 +6805,7 @@ insert into comments (member_id,content,created_at,post_id) values (?,?,?,?)   �
 | 12주차 | 남은 자리 실시간 + 신청 알림 (커밋 뒤에 보내기) |
 | **13주차 (오늘)** | **30명이 동시에 와도 정원 · 중복을 지킨다 (동시성)** |
 
-## 1. 웹 트렌드 — 선착순 서비스와 동시성 문제
-
-### 선착순 서비스
-
-**정해진 시각에 한꺼번에 몰린다.** (티켓팅 · 수강신청은 열리는 순간 수만 명, 한정판 · 쿠폰은 재고보다 훨씬 많은 사람)
-서버는 같은 순간 들어온 요청을 **동시에** 처리한다 — 요청마다 **일꾼(스레드)이 하나씩**, Tomcat 기본 **최대 200개**.
-
-| 서비스 | 한정된 것 | 지켜야 할 것 |
-| ------ | --------- | ------------ |
-| 티켓팅 | 좌석 | 한 좌석에 한 사람 |
-| 수강신청 | 정원 | 정원 초과 금지, 같은 과목 두 번 금지 |
-| 한정판 · 쿠폰 | 재고 · 수량 | 재고보다 많이 팔지 않기 |
-| **우리 신청기 (오늘)** | **모집 정원** | **정원 초과 금지, 중복 신청 금지** |
-
-### 동시성 문제
-
-**혼자 누르면 정상, 여럿이 동시에 누르면 고장**이다. (재고 1개에 주문 2개, 한 번 결제했는데 두 번 처리)
-**테스트에서 잘 안 보이는 버그**라서, 실제 서비스를 생각하면 동시성 테스트가 필요하다.
-
-| 구분 | 혼자 누르기 (지금까지) | 동시에 30명 (오늘) |
-| ---- | ---------------------- | ------------------ |
-| 정원 검사 | 통과 | 여럿이 동시에 통과 |
-| 신청 인원 숫자 | 정확 | 실제 신청과 다름 |
-| 중복 신청 검사 | "이미 신청" | 같은 사람이 여러 번 |
-| 도구 | 브라우저 | 제공 실험 화면, Postman |
-
-### 몰리는 요청을 다루는 방법
-
-규모에 따라 도구가 달라진다. 오늘은 가장 기본인 **DB 잠금 + DB 제약** — 서버 한 대 · DB 하나면 이것으로 충분하고, 큰 서비스도 맨 안쪽은 결국 이것이다.
-
-| 방법 | 하는 일 | 어울리는 곳 |
-| ---- | ------- | ----------- |
-| **DB 잠금 (오늘)** | 같은 줄을 한 명씩 차례로 고치게 한다 | 대부분의 서비스 |
-| **DB 제약 (오늘)** | UNIQUE 로 같은 줄이 두 번 못 들어가게 | 중복 방지 (항상) |
-| 조건부 UPDATE | `SET 인원 = 인원 + 1 WHERE 인원 < 정원` 한 문장 | 숫자 하나만 바꿀 때 |
-| 분산 잠금 (Redis 등) | 여러 서버가 함께 쓰는 잠금 | 서버 여러 대 |
-| 대기열 (가상 대기실) | 들어오는 사람 수 자체를 줄 세운다 | 티켓팅 같은 초대형 |
-
-## 2. 오늘의 실습 순서
-
-```
-단계 0          단계 1            단계 2              단계 3                단계 4
-제공 코드 →  신청 API      →  30명 동시 신청  →  비관적 잠금        →  UNIQUE 제약
-테스트 SQL    (Postman 한 번)   ⚠ 정원 초과 · 500     (FOR UPDATE)          (중복 막기)
-                               · 중복                → 정원 정확            → 중복 409
-```
-
-| 파일 | 오늘 | 단계 |
-| ---- | ---- | ---- |
-| `EnrollmentApiController` | 신청 API (새 파일) | 1 |
-| `ApiExceptionHandler` | 409 응답 | 1 |
-| `PostRepository` | 잠그고 읽기 메서드 | 3 |
-| `EnrollmentService` | 모집글 검사 · 잠그고 읽기 · 중복 예외 | 1 · 3 · 4 |
-| `Enrollment` | UNIQUE 제약 | 4 |
-
-> 코드는 짧다 — **"왜 깨지나" 를 실험으로 보는 것**이 오늘의 핵심이다. 마무리는 **전체 테스트 → 연습문제**.
-
-## 3. 제공 코드와 테스트 SQL (단계 0)
+## 1. 제공 코드와 테스트 SQL (단계 0)
 
 | 제공 파일 | 역할 |
 | --------- | ---- |
@@ -7438,7 +6843,7 @@ WHERE p.title LIKE '[13주차]%';
 | 요청 수 | 1 ~ 30 (같은 순간 출발) |
 | 결과 | 도착 순서, **200 성공 · 409 거절 · 500 서버 오류**, 걸린 시간 |
 
-## 4. 신청 API (단계 1)
+## 2. 신청 API (단계 1)
 
 ### ① 컨트롤러 — EnrollmentApiController.java (신규)
 
@@ -7506,7 +6911,7 @@ public class ApiExceptionHandler {
 
 한 번씩 보내면 완벽하다 — 지난주까지라면 여기서 완성. **그런데 30명이 같은 순간 보내면?**
 
-## 5. 30명이 동시에 (단계 2) — ⚠ 고장 4가지
+## 3. 30명이 동시에 (단계 2) — ⚠ 고장 4가지
 
 `/rush.html` → 모집글 E · 서로 다른 회원 · 30 → 동시에 보내기 → 이어서 D 로 한 번 더 (아직 잠금 · UNIQUE 없음)
 
@@ -7532,7 +6937,7 @@ public class ApiExceptionHandler {
 
 검사를 했는데 왜 통과했을까?
 
-## 6. 경쟁 상태 (Race Condition)
+## 4. 경쟁 상태 (Race Condition)
 
 신청 코드는 **읽기 → 검사 → 저장** (① 모집글 읽기 ② 마감인가? ③ 저장 · 인원 + 1) 이다.
 두 요청이 ①을 **동시에** 하면 둘 다 "남은 자리 1" 을 보고 **둘 다 통과**한다.
@@ -7567,7 +6972,7 @@ ERROR dispatcherServlet : Request processing failed: org.springframework.dao.Can
 | 읽기 (공유) | 외래 키 검사, `FOR SHARE` | 함께 읽기 ✓ · 고치기 기다림 |
 | 쓰기 (배타) | `UPDATE`, `FOR UPDATE` | 잠그고 읽기 기다림 · 고치기 기다림 |
 
-## 7. 잠금 두 가지 — 낙관적 vs 비관적
+## 5. 잠금 두 가지 — 낙관적 vs 비관적
 
 - **낙관적 잠금** (공유 문서 비유) : A, B 둘 다 버전 7 을 연다 → A 저장 → 버전 8 → B 저장 → "버전 7 아니네!" → **실패, 다시 하세요**
 - **비관적 잠금** (화장실 열쇠 비유) : A 가 열쇠를 들고 들어간다(FOR UPDATE) → B 는 **문 앞에서 기다린다** → A 가 나오면(커밋) B 가 **최신 상태**를 본다
@@ -7593,7 +6998,7 @@ ERROR dispatcherServlet : Request processing failed: org.springframework.dao.Can
 
 → 낙관적 잠금은 **단일 사용자가 본인 글 / 내 정보를 수정**하는 것처럼 동시에 고치는 일이 적은 곳에 쓴다.
 
-## 8. 비관적 잠금 (단계 3)
+## 6. 비관적 잠금 (단계 3)
 
 ### ① 잠그고 읽기 — PostRepository (맨 아래)
 
@@ -7624,7 +7029,7 @@ for (Long postId : postIds) {
     if (post.isFull()) { … } // 이제 앞사람이 끝난 뒤의 "최신 남은 자리" 로 검사
 ```
 
-**읽기 → 검사 → 저장이 한 사람씩 차례로** — 6장의 "틈" 이 사라진다.
+**읽기 → 검사 → 저장이 한 사람씩 차례로** — 경쟁 상태의 "틈" 이 사라진다.
 
 | | 단계 2 (잠금 없음) | 단계 3 (잠금) |
 | - | ------------------ | ------------- |
@@ -7660,7 +7065,7 @@ Hibernate: select p1_0.id,p1_0.applied_count, ... from posts p1_0 where p1_0.id=
 - MySQL 은 **50초** 넘게 기다리면 포기한다 (`innodb_lock_wait_timeout`)
 - 결과가 **6개씩 묶여 도착**하는 것은 브라우저가 한 사이트에 연결을 6개 정도만 동시에 열기 때문
 
-## 9. 그래도 중복 신청 — 스냅숏 읽기
+## 7. 그래도 중복 신청 — 스냅숏 읽기
 
 SQL ④ 초기화 → `/rush.html` : 모집글 E · **user01 혼자 여러 번** · 5 (잠금은 있고 UNIQUE 는 아직 없음)
 
@@ -7687,7 +7092,7 @@ MySQL 기본 격리 수준은 **REPEATABLE READ** — 한 트랜잭션 안에서
   → ③ 이미 신청 검사는 **옛날 사진**을 본다 → "신청 없음" → 또 저장
 - **잠근 행(모집글)만 최신이다** — 다른 표(신청 내역)의 검사는 옛날 사진을 본다 → 이 구멍은 **DB 규칙으로 막자**
 
-## 10. UNIQUE 제약으로 중복 막기 (단계 4)
+## 8. UNIQUE 제약으로 중복 막기 (단계 4)
 
 ### ① UNIQUE 제약 — Enrollment.java 의 @Table
 
@@ -7759,7 +7164,7 @@ try {
 
 **정원은 잠금이, 중복은 UNIQUE 가** 지킨다.
 
-## 11. 실무 : 서버가 여러 대라면
+## 9. 실무 : 서버가 여러 대라면
 
 DB 잠금 · UNIQUE 는 **DB 하나를 함께 쓰면 서버가 여러 대여도 동작**한다. 자바 `synchronized` 는 **서버 한 대 안에서만** 줄을 세우므로 ✘.
 
@@ -7769,20 +7174,6 @@ DB 잠금 · UNIQUE 는 **DB 하나를 함께 쓰면 서버가 여러 대여도 
 | `FOR UPDATE` (오늘) | DB 의 행 | ✓ |
 | UNIQUE (오늘) | DB 의 인덱스 | ✓ |
 | 분산 잠금 · 대기열 | 따로 둔 서버 (Redis 등) | ✓ (DB 부담도 줄인다) |
-
-## 12. 전체 테스트 & 오류 해결
-
-처음부터 다시 : SQL ④ 초기화 → D · E 30명 → user01 5번 → SQL ③
-
-| 증상 | 원인 → 해결 |
-| ---- | ----------- |
-| 실험 화면 결과가 모두 404 · 405 | 신청 API 주소 확인 (`/api/enrollments`, POST) |
-| 모두 401 | `13주차_동시성테스트.sql` ① 미실행 (user01 ~ user30 없음) |
-| 409 대신 500 "정원이 마감" | `ApiExceptionHandler` 에 `IllegalStateException` 처리 누락 (내 저장소 : `assignableTypes` 에 `EnrollmentApiController` 누락) |
-| 잠금을 넣었는데 정원 초과 | `confirm()` 이 아직 `findById` / `@Transactional` 이 빠졌다 |
-| `findByIdForUpdate` 실행 오류 | `@Query` 의 `:id` 와 `@Param("id")` 이름 확인 |
-| UNIQUE 를 넣었는데 중복 | 중복 줄이 남은 채 재시작 → 제약이 조용히 안 생김 → ④ 초기화 → 재시작 → ⑤ 확인 |
-| 중복 신청이 500 | `DataIntegrityViolationException` 을 잡아 바꾸지 않았다 |
 
 ## 수업에서 확인한 것 정리
 
