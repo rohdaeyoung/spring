@@ -859,12 +859,6 @@ Services 카드의 **Discover More 버튼(현재 링크가 비어 있음)** 을 
   - **F12** 개발자 모드 전환 → **좌측 상단 기기 툴바 아이콘** 또는 **Ctrl + Shift + M**
   - Device 타입을 바꿔가며 각 장치 별 화면 비율을 확인한다
 
-## 6. GIT 연동 — 소스코드 업로드
-
-- `README.md` 에 이번 주 한 내용을 정리한다
-- 추가된 파일을 `+` 로 스테이징 → **COMMIT** → **PUSH**
-- 앞으로 실습 코드를 계속 업데이트하며, 폴더나 소스코드를 링크로 걸 수 있다
-
 ## 수업에서 확인한 것 정리
 
 | 항목                 | 핵심                                                         |
@@ -2142,9 +2136,9 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
 
 > 참고 : `@Autowired` 필드 주입 경고 → 실무는 **생성자 주입** 권장 (추후 변경)
 
-## 17. GIT 업로드 시 주의 — DB 비밀번호 노출
+## 17. DB 비밀번호 분리 — local.properties
 
-**그냥 업로드하면 `application.properties` 의 DB 비밀번호가 그대로 노출된다.**
+**`application.properties` 에 DB 비밀번호를 그대로 적으면 코드와 함께 노출된다.**
 
 이 저장소는 4주차부터 아래 방식으로 분리해 두었다.
 
@@ -4160,8 +4154,6 @@ private boolean isAdmin() { // 로그인한 사람이 관리자(ROLE_ADMIN)인�
 | 남의 글이 수정됨 | **`checkWriter()` 누락** (단계 5) |
 | 글 쓴 회원을 관리자가 삭제하면 500 | **외래 키**(단계 1) 때문 → 10주차에 해결. 지금은 그 회원의 글을 먼저 삭제 |
 
-> 팁 : 오늘 쓴 **글은 깃에 올라가지 않는다.** 글은 **DB** 에 저장되고, 깃에는 **코드만** 올라간다.
-
 ## 수업에서 확인한 것 정리
 
 | 항목 | 핵심 |
@@ -4395,7 +4387,7 @@ public String myPosts(Principal principal, Model model) {
 | `templates/board/list.html` | 페이지 번호 + 검색창 |
 | `templates/board/detail.html` | 댓글 영역 |
 | `static/css/board.css` | 페이지 번호 · 검색 · 댓글 디자인 |
-| `10주차_테스트글_105개.sql` | 실습용 글 (깃에는 올리지 않는다) |
+| `10주차_테스트글_105개.sql` | 실습용 글 105개 |
 
 | 화면 | 컨트롤러가 넘겨줄 값 | 그러면 화면에 | 언제 |
 | ---- | -------------------- | ------------- | ---- |
@@ -5138,8 +5130,6 @@ DELETE /api/admin/members/4  (admin)
 | 목록 500 : `Property or field 'comments' cannot be found` | `@OneToMany` 를 넣기 전에 list.html 주석을 풀었다 (단계 5 순서) |
 | 회원 삭제 시 500 | `existsByAuthor` 검사 누락 (단계 6) |
 
-> 팁 : **테스트 글 SQL 은 깃에 올리지 않아도 된다.** 제공 파일로 누구나 다시 만들 수 있다.
-
 ## 수업에서 확인한 것 정리
 
 | 항목 | 핵심 |
@@ -5427,7 +5417,7 @@ public String list(@RequestParam(defaultValue = "0") int page,
              남은 자리)        안 올라간다                         신청된다
 ```
 
-⚠ = **일부러 만나는 문제** → 그 자리에서 원인을 알고 고친다. 마무리는 **전체 테스트 → GIT**.
+⚠ = **일부러 만나는 문제** → 그 자리에서 원인을 알고 고친다. 마무리는 **전체 테스트**.
 
 ## 3. 제공 코드와 컨트롤러의 약속 (단계 0)
 
@@ -5440,7 +5430,7 @@ public String list(@RequestParam(defaultValue = "0") int page,
 | `templates/error/413.html` | 파일이 너무 클 때 화면 |
 | `static/css/board.css` | 모집 표시 · 포스터 · 바구니 디자인 |
 | `templates/board/` 화면 3개 | 목록 · 상세 · 글쓰기 (**단계 1 에서 덮어쓴다**) |
-| `테스트이미지/`, `11주차_신청테스트.sql` | 실습용 (깃에는 올리지 않는다) |
+| `테스트이미지/`, `11주차_신청테스트.sql` | 실습용 테스트 데이터 · 이미지 |
 
 > `templates/board/` 화면 3개는 **Post 에 정원 필드가 생긴 다음에** 덮어써야 한다.
 > 먼저 덮어쓰면 화면이 `post.recruit` 를 찾지 못해 목록이 500 이 된다.
@@ -6248,15 +6238,6 @@ postRepository.save(post); // ← @Transactional 안에서는 없어도 UPDATE �
 | 모두 신청 확정이 400 | `@PostMapping("/confirm")` 누락 → `/{postId}` 가 "confirm" 을 번호로 읽다 실패 |
 | 실패했는데 일부만 신청됨 | `@Transactional` 누락 (단계 5) → 신청테스트.sql ② 초기화 후 다시 |
 
-## 18. GIT 업로드 — 올린 사진은 올리지 않는다
-
-`.gitignore` 에 `uploads/` 를 추가한다. 사용자가 올린 사진은 **소스 코드가 아니다.**
-
-```
-### [11주차] 업로드한 사진은 깃에 올리지 않는다 ###
-uploads/
-```
-
 ## 수업에서 확인한 것 정리
 
 | 항목 | 핵심 |
@@ -6520,7 +6501,6 @@ DELETE /api/admin/members/2  (admin)
 | 단계 4 | `model/domain/Enrollment.java` (신규) | 외래 키 2개 (`member_id`, `post_id`) |
 | 단계 4 | `model/repository/EnrollmentRepository.java` (신규) | `existsByMemberAndPost`, `findByMember_UsernameOrderByIdDesc` |
 | 단계 4 · 5 | `model/service/EnrollmentService.java` (신규) | `confirm()` + **`@Transactional`** |
-| GIT | `.gitignore` | `uploads/` |
 | ① | `EnrollmentService.cancel()`, `CartController.cancel()`, `cart.html` | 본인 확인 + 변경 감지로 인원 - 1 |
 | ② | `EnrollmentRepository.existsByPost/existsByMember`, `PostService.delete()`, `BoardController.delete()`, `detail.html` | 신청자 있는 글 막기 + 포스터 파일 삭제 |
 | ② | `MemberService.deleteMember()` | 신청 내역 있는 회원 막기 (API 400) |
@@ -6595,7 +6575,7 @@ DELETE /api/admin/members/2  (admin)
 | `RealtimeNotifier` | 커밋 뒤에 보내는 곳 | 새 파일 1개 |
 | `EnrollmentService` | 메시지 대신 이벤트 발행 | 몇 줄 |
 
-> 코드는 짧고, **"언제 보내느냐"** 가 오늘의 핵심이다. 마무리는 **전체 테스트 → GIT → 연습문제**.
+> 코드는 짧고, **"언제 보내느냐"** 가 오늘의 핵심이다. 마무리는 **전체 테스트 → 연습문제**.
 
 ## 3. 제공 코드와 메시지 약속 (단계 0)
 
@@ -7165,11 +7145,6 @@ admin 이 **창을 닫았을 때** 신청이 들어오면? → 다시 접속해�
 | 알림이 모두에게 간다 | `convertAndSend` → **`convertAndSendToUser`** |
 | 알림이 아무에게도 안 간다 | 받는 사람(`to`)이 이름이 아니라 **로그인 아이디**인지 확인 |
 
-## 13. GIT 업로드
-
-`pom.xml` 과 **`static/js` 파일 2개**(`stomp.umd.min.js`, `realtime.js`)가 커밋에 들어갔는지 확인한다.
-빠지면 다른 PC 에서 실시간이 동작하지 않는다.
-
 ## 수업에서 확인한 것 정리
 
 | 항목 | 핵심 |
@@ -7423,7 +7398,7 @@ insert into comments (member_id,content,created_at,post_id) values (?,?,?,?)   �
 | `EnrollmentService` | 모집글 검사 · 잠그고 읽기 · 중복 예외 | 1 · 3 · 4 |
 | `Enrollment` | UNIQUE 제약 | 4 |
 
-> 코드는 짧다 — **"왜 깨지나" 를 실험으로 보는 것**이 오늘의 핵심이다. 마무리는 **전체 테스트 → GIT → 연습문제**.
+> 코드는 짧다 — **"왜 깨지나" 를 실험으로 보는 것**이 오늘의 핵심이다. 마무리는 **전체 테스트 → 연습문제**.
 
 ## 3. 제공 코드와 테스트 SQL (단계 0)
 
@@ -7808,11 +7783,6 @@ DB 잠금 · UNIQUE 는 **DB 하나를 함께 쓰면 서버가 여러 대여도 
 | `findByIdForUpdate` 실행 오류 | `@Query` 의 `:id` 와 `@Param("id")` 이름 확인 |
 | UNIQUE 를 넣었는데 중복 | 중복 줄이 남은 채 재시작 → 제약이 조용히 안 생김 → ④ 초기화 → 재시작 → ⑤ 확인 |
 | 중복 신청이 500 | `DataIntegrityViolationException` 을 잡아 바꾸지 않았다 |
-
-## 13. GIT 업로드
-
-README 에 `13주차 동시성 제어 + 선착순 신청 완료` 를 적고 커밋 · 푸시한다.
-**새 파일 3개**(`EnrollmentApiController`, `rush.html`, `rush.js`)가 커밋에 들어갔는지 확인한다.
 
 ## 수업에서 확인한 것 정리
 
