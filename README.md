@@ -42,7 +42,7 @@
 
 ### 스프링 프레임워크에서 스프링 부트로
 
-2004년에 나온 스프링 프레임워크는 오픈소스 기반의 대표 웹 프레임워크지만, 모든 설정을 XML로 직접 작성해야 해서 **진입 장벽이 매우 높았다.** 이 문제를 해결하려고 2014년에 등장한 것이 스프링 부트다.
+2004년에 나온 스프링 프레임워크는 오픈소스 기반의 대표 웹 프레임워크지만, 모든 설정을 XML로 직접 작성해야 해서 **진입 장벽이 매우 높았다**고 배웠다. 이 문제를 해결하려고 2014년에 등장한 것이 스프링 부트라는 것을 알게 되었다.
 
 | 구분      | 스프링 프레임워크 (2004) | 스프링 부트 (2014)  |
 | --------- | ------------------------ | ------------------- |
@@ -51,15 +51,15 @@
 | 서버      | 외부 WAS 별도 설치       | **WAS 내장**        |
 | 빌드      | 수동                     | 자동 빌드 및 리로드 |
 
-스프링 부트는 스프링을 **대체한 것이 아니라 감싼 것**이다. 아래에 스프링이 그대로 있고, 그 위에서 설정을 자동화해 준다.
+스프링 부트는 스프링을 **대체한 것이 아니라 감싼 것**이라는 점을 새롭게 알게 되었다. 아래에 스프링이 그대로 있고, 그 위에서 설정을 자동화해 준다.
 
 > **비유** — 스프링이 재료를 하나하나 직접 손질하는 것이라면, 스프링 부트는 재료를 믹서기에 넣고 버튼만 누르는 것이다.
 
-**핵심 정리**
+**배운 점**
 
-- 스프링 부트의 핵심은 **작은 규모 및 단순 서블릿 관리**
-- 자바 언어로 작성되어 **JVM 위에서 실행**된다
-- 주요 기능은 **자동 환경설정**, 자동 빌드 및 리로드
+- 스프링 부트의 핵심은 **작은 규모 및 단순 서블릿 관리**라는 것을 배웠다
+- 자바 언어로 작성되어 **JVM 위에서 실행**된다는 것을 알게 되었다
+- 주요 기능은 **자동 환경설정**, 자동 빌드 및 리로드라는 것을 배웠다
 
 ## 2. 개발 환경 설정
 
@@ -67,7 +67,7 @@
 
 자바 연동에 문제가 생긴 경우에만 하면 된다.
 
-`파일 → 기본설정 → 설정` → 검색창에 **java home** 입력 → **`settings.json`에서 편집** 클릭 → 경로 **2개**를 직접 추가한다.
+`파일 → 기본설정 → 설정` → 검색창에 **java home** 입력 → **`settings.json`에서 편집** 클릭 → 경로 **2개**를 직접 추가했다.
 
 ```jsonc
 // Windows — 백슬래시를 이스케이프해야 함
@@ -136,7 +136,7 @@ spring
 └── pom.xml                             # 빌드 및 종속성 설정
 ```
 
-기억할 점
+배운 점
 
 - **`src → main → java`** 가 루트 패키지 경로다
 - **패키지 = 폴더 구조**로 프로젝트를 구분하는 단위
@@ -200,7 +200,7 @@ public class DemoApplication { // 클래스 이름
 
 ## 5. 기본 화면 실행하기
 
-`src/main/resources/templates` 하위에 **index.html**을 생성한다. 기존 HTML5를 그대로 사용할 수 있다.
+`src/main/resources/templates` 하위에 **index.html**을 생성했다. 기존 HTML5를 그대로 사용할 수 있다.
 
 ```html
 <!DOCTYPE html>
@@ -216,7 +216,7 @@ public class DemoApplication { // 클래스 이름
 </html>
 ```
 
-`DemoApplication.java`를 열고 메인 함수를 확인한 뒤 **디버깅 없이 실행 (`Ctrl + F5`)** 한다. 초기 로딩에 시간이 걸리므로 잠시 대기한다.
+`DemoApplication.java`를 열고 메인 함수를 확인한 뒤 **디버깅 없이 실행 (`Ctrl + F5`)** 했다. 초기 로딩에 시간이 걸리므로 잠시 대기했다.
 
 ```
 Tomcat initialized with port 8080 (http)
@@ -344,7 +344,7 @@ HTML 기반 **템플릿 엔진**으로, MVC에서 화면 출력을 담당하는 
 
 ## 8. URL 매핑과 컨트롤러
 
-루트 폴더 하위 `demo` 폴더에 **DemoController.java** 를 생성한다. **대소문자 및 이름이 일치해야 한다.**
+루트 폴더 하위 `demo` 폴더에 **DemoController.java** 를 생성했다. **대소문자 및 이름이 일치해야 한다.**
 
 ```java
 package com.example.demo;
@@ -381,7 +381,7 @@ No static resource hello.html.
 NoResourceFoundException
 ```
 
-`templates` 폴더의 파일은 정적 자원이 아니라 **컨트롤러를 거쳐야만** 접근된다. 따라서 링크를 파일명이 아닌 **매핑 주소 `/hello`** 로 수정해야 한다.
+`templates` 폴더의 파일은 정적 자원이 아니라 **컨트롤러를 거쳐야만** 접근된다는 것을 알게 되었다. 그래서 링크를 파일명이 아닌 **매핑 주소 `/hello`** 로 수정했다.
 
 ```html
 <a href="/hello.html">홈페이지 메인</a>
@@ -421,7 +421,7 @@ NoResourceFoundException
 
 ### 1단계. hello.html 의 링크를 수정한다
 
-기존 링크를 `/hello2` 로 바꾸고 링크명을 "두번째 헬로 페이지"로 수정한다.
+기존 링크를 `/hello2` 로 바꾸고 링크명을 "두번째 헬로 페이지"로 수정했다.
 
 ```html
 <!DOCTYPE html>
@@ -446,7 +446,7 @@ NoResourceFoundException
 
 ### 2단계. 컨트롤러에 hello2 매핑을 추가한다
 
-`DemoController.java` 에 메서드를 하나 더 만든다. 속성 5개를 각각 다른 이름으로 담는다.
+`DemoController.java` 에 메서드를 하나 더 만들었다. 속성 5개를 각각 다른 이름으로 담는다.
 
 ```java
 @GetMapping("/hello2") // 2주차 연습문제 : URL 매핑 추가
@@ -503,14 +503,14 @@ public String hello2(Model model) {
 /  ──▶  /hello  ──▶  /hello2  ──▶  /
 ```
 
-이 과제로 확인한 것은 **컨트롤러에 매핑을 추가하는 방법**, **Model로 값을 여러 개 전달하는 방법**, 그리고 **Thymeleaf에서 변수를 출력하는 방법** 세 가지다.
+이 과제를 하면서 **컨트롤러에 매핑을 추가하는 방법**, **Model로 값을 여러 개 전달하는 방법**, 그리고 **Thymeleaf에서 변수를 출력하는 방법** 세 가지를 배웠다.
 
 ---
 
 # 3주차 수업 내용
 
-3주차는 **부트스트랩 5 기반 포트폴리오 템플릿을 스프링 부트 프로젝트에 이식하고, 내 정보로 바꾸는 것**이 목표다.
-2주차까지는 `hello.html` 같은 연습용 화면만 만들었다면, 3주차부터는 **실제로 학기말까지 계속 쓸 메인 화면**을 만들기 시작한다.
+3주차에는 **부트스트랩 5 기반 포트폴리오 템플릿을 스프링 부트 프로젝트에 이식하고, 내 정보로 바꾸는 방법**을 배웠다.
+2주차까지는 `hello.html` 같은 연습용 화면만 만들었는데, 3주차부터는 **학기말까지 계속 쓸 메인 화면**을 만들기 시작했다.
 
 ## 1. 부트스트랩(Bootstrap 5) 이란
 
@@ -547,7 +547,7 @@ public String hello2(Model model) {
 | `css`, `js`, `images`, `fonts` | `src/main/resources/static/`    | 가공 없이 그대로 내려주는 정적 자원 |
 
 - 기존 `index.html` 은 **백업**해 둔다 (`index copy.html`)
-- `resources` 폴더 안에 **`static` 폴더를 새로 생성**하고 4개 폴더를 통째로 이동한다
+- `resources` 폴더 안에 **`static` 폴더를 새로 생성**하고 4개 폴더를 통째로 이동했다
 
 완성된 구조
 
@@ -626,7 +626,7 @@ src/main/resources/
 ```
 
 영문 메뉴(HOME, ABOUT, SERVICES, PROJECTS, CONTACT)를 위처럼 한글로 수정했다.
-한글 글씨가 작아 보이면 `css/templatemo-first-portfolio-style.css` 의 폰트 변수를 수정한다.
+한글 글씨가 작아 보여서 `css/templatemo-first-portfolio-style.css` 의 폰트 변수를 수정했다.
 
 ```css
 --h6-font-size: 22px;
@@ -660,7 +660,7 @@ src/main/resources/
 
 ### ③ 본인 사진으로 교체하기
 
-템플릿 원본 사진 2장을 **내 사진**으로 바꿨다. 두 파일 모두 `static/images` 폴더에 넣는다.
+템플릿 원본 사진 2장을 **내 사진**으로 바꿨다. 두 파일 모두 `static/images` 폴더에 넣었다.
 
 | 위치 | 템플릿 원본 | 내 사진 |
 | ---- | ----------- | ------- |
@@ -739,7 +739,7 @@ src/main/resources/
 > 이유 : 전달할 데이터가 없는 **일반 소개 페이지**이기 때문이다.
 > 스프링 부트는 `static`, `public` 같은 **특정 폴더를 컨트롤러 없이 그대로 허용**한다.
 
-그래서 `resources` 하위에 **`public` 폴더를 만들고** `detailed_web.html` 을 넣는다.
+그래서 `resources` 하위에 **`public` 폴더를 만들고** `detailed_web.html` 을 넣었다.
 
 ```
 src/main/resources/
@@ -747,7 +747,7 @@ src/main/resources/
     └── detailed_web.html    ← 컨트롤러 없이 /detailed_web.html 로 바로 접근
 ```
 
-Services 카드의 **Discover More 버튼(현재 링크가 비어 있음)** 을 상세 페이지로 연결한다.
+Services 카드의 **Discover More 버튼(현재 링크가 비어 있음)** 을 상세 페이지로 연결했다.
 
 ```html
 <a href="/detailed_web.html" target="_blank" rel="noopener noreferrer" ...>
@@ -762,7 +762,7 @@ Services 카드의 **Discover More 버튼(현재 링크가 비어 있음)** 을 
 
 > 참고 : 실무 프로젝트에서 **모든 페이지 로깅이 필요한 경우**에는 이렇게 하지 않고 컨트롤러에서 처리한다.
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 항목                 | 핵심                                                         |
 | -------------------- | ------------------------------------------------------------ |
@@ -837,7 +837,7 @@ Performance 세부 지표
 
 ### 2단계. PC와 모바일의 성능 차이가 나는 이유
 
-**같은 페이지, 같은 서버인데 모바일 점수만 73점으로 낮게 나온다.** 이유는 Lighthouse가 두 모드에서 **다른 조건으로 측정**하기 때문이다.
+**같은 페이지, 같은 서버인데 모바일 점수만 73점으로 낮게 나왔다.** 찾아보니 Lighthouse가 두 모드에서 **다른 조건으로 측정**하기 때문이라는 것을 알게 되었다.
 
 | 항목      | Desktop                  | Mobile                                     |
 | --------- | ------------------------ | ------------------------------------------ |
@@ -922,15 +922,15 @@ server.compression.min-response-size=1024
 | 성능 저하 ① | 텍스트 압축 미적용 — **1,840 ms / 301 KiB**            | `server.compression.enabled=true` 설정 추가   |
 | 성능 저하 ② | 렌더링 차단 CSS 4개 — **1,651 ms**, 미사용 CSS 166 KiB | 미사용 CSS 제거, `defer`, 폰트 `display=swap` |
 
-이 과제로 확인한 것은 **성능은 "코드가 잘 동작하느냐"와 별개의 문제라는 점**,
-그리고 **체감 속도를 좌우하는 것은 무거운 연산이 아니라 다운로드해야 하는 파일의 크기와 순서라는 점**이다.
+이 과제를 하면서 **성능은 "코드가 잘 동작하느냐"와 별개의 문제라는 점**,
+그리고 **체감 속도를 좌우하는 것은 무거운 연산이 아니라 다운로드해야 하는 파일의 크기와 순서라는 점**을 새롭게 알게 되었다.
 
 ---
 
 # 4주차 수업 내용
 
-4주차는 **스프링 부트에 MySQL을 연결하고, JPA로 데이터를 꺼내 화면에 출력**하는 것이 목표다.
-3주차까지는 화면(프론트)만 만들었다면, 이번 주부터는 **실제 데이터베이스에서 값을 읽어온다.**
+4주차에는 **스프링 부트에 MySQL을 연결하고, JPA로 데이터를 꺼내 화면에 출력하는 방법**을 배웠다.
+3주차까지는 화면(프론트)만 만들었는데, 이번 주부터는 **실제 데이터베이스에서 값을 읽어 왔다.**
 
 ## 1. JPA란 무엇인가
 
@@ -981,7 +981,7 @@ Relational Database (MySQL)
 
 ### ① pom.xml 주석 해제
 
-2주차에 주석 처리했던 모듈 2개를 **다시 살린다.**
+2주차에 주석 처리했던 모듈 2개를 **다시 살렸다.**
 
 ```xml
 <!-- Spring Data JPA -->
@@ -1014,7 +1014,7 @@ Java Application → JDBC Interface → MySQL Driver → MySQL
 - root 관리자 계정 + 패스워드, 추가로 `spring` 계정 생성
 - **맥·리눅스 사용자는 Docker로 설치** (PDF는 윈도우 인스톨러 기준)
 
-Command Line Client 에서 데이터베이스를 만든다.
+Command Line Client 에서 데이터베이스를 만들었다.
 
 ```sql
 show databases;        -- 기본 db가 생성되어 있다
@@ -1169,7 +1169,7 @@ public class TestDB {
 
 ### ② 리포지토리 — `model/repository/TestRepository.java`
 
-**데이터베이스 제어 기능**을 작성한다. 클래스가 아니라 **인터페이스**이며, `JpaRepository` 를 상속받는 것만으로 DB 제어가 된다.
+**데이터베이스 제어 기능**을 작성했다. 클래스가 아니라 **인터페이스**이며, `JpaRepository` 를 상속받는 것만으로 DB 제어가 된다.
 
 ```java
 package com.example.demo.model.repository;
@@ -1209,7 +1209,7 @@ public interface TestRepository extends JpaRepository<TestDB, Long> {
 
 ### ③ 서비스 — `model/service/TestService.java`
 
-**주요 기능(로직)** 을 작성한다.
+**주요 기능(로직)** 을 작성했다.
 
 ```java
 package com.example.demo.model.service;
@@ -1270,7 +1270,7 @@ public String getAllTestDBs(Model model) {
 }
 ```
 
-> 에러가 나면 **의존성 주입 등에 필요한 import 추가**를 확인한다.
+> 에러가 나면 **의존성 주입 등에 필요한 import 추가**를 확인했다.
 
 ### ⑤ 뷰 — `templates/testdb.html`
 
@@ -1311,7 +1311,7 @@ insert into testdb (id, name) values (1, '홍길동');
 
 ### ⑧ 다수 사용자 출력하기 (오늘의 문법 : `th:each`)
 
-한 명이 아니라 **전체 목록**을 출력하도록 고친다. 기존 코드는 주석 처리한다.
+한 명이 아니라 **전체 목록**을 출력하도록 고쳤다. 기존 코드는 주석 처리한다.
 
 `TestService.java`
 
@@ -1339,7 +1339,7 @@ model.addAttribute("users", users);
 </table>
 ```
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 항목 | 핵심 |
 | ---- | ---- |
@@ -1455,15 +1455,15 @@ SELECT 한 결과
 | 2 | (MySQL 확장에서 INSERT) | 데이터베이스 |
 | 3 | `templates/testdb.html` | 프레젠테이션 계층 — 4개 열 표 |
 
-이 과제로 확인한 것은 **엔티티 클래스만 고치면 테이블 구조가 따라 바뀐다는 점**(`ddl-auto=update`),
-그리고 **데이터를 추가·출력하려면 도메인 → DB → 뷰 세 곳이 맞물려야 한다는 점**이다.
+이 과제를 하면서 **엔티티 클래스만 고치면 테이블 구조가 따라 바뀐다는 점**(`ddl-auto=update`),
+그리고 **데이터를 추가·출력하려면 도메인 → DB → 뷰 세 곳이 맞물려야 한다는 점**을 새롭게 알게 되었다.
 
 ---
 
 # 5주차 수업 내용
 
-5주차는 **로그인/로그아웃을 구현하고, 비밀번호를 BCrypt로 암호화해서 저장**하는 것이 목표다.
-4주차까지는 DB에서 값을 읽어오기만 했다면, 이번 주부터는 **누가 접속했는지 확인하고 페이지를 잠근다.**
+5주차에는 **로그인/로그아웃을 구현하고, 비밀번호를 BCrypt로 암호화해서 저장하는 방법**을 배웠다.
+4주차까지는 DB에서 값을 읽어오기만 했는데, 이번 주부터는 **누가 접속했는지 확인하고 페이지를 잠그는 것**까지 해 봤다.
 
 ## 1. 웹 보안 — 왜 로그인인가
 
@@ -1616,7 +1616,7 @@ com/example/demo/
 
 ## 5. 보안 설정 — SecurityConfig
 
-`config` 폴더에 `SecurityConfig.java` 를 생성한다.
+`config` 폴더에 `SecurityConfig.java` 를 생성했다.
 
 ```java
 @Configuration // 스프링 설정 클래스 등록
@@ -1672,7 +1672,7 @@ GET /testdb (로그인)        → authenticated()   → 200 회원 목록
 
 ## 6. 요청 페이지 — MemberController
 
-`controller` 폴더에 `MemberController.java` 를 생성한다.
+`controller` 폴더에 `MemberController.java` 를 생성했다.
 
 ```java
 @Controller // 컨트롤러 어노테이션 명시
@@ -1703,7 +1703,7 @@ public class MemberController {
 
 ## 7. 회원 엔티티 — Member
 
-`domain` 폴더에 `Member.java` 를 생성한다. 다수 테이블이 생성될 수 있기 때문에 파일로 분리한다.
+`domain` 폴더에 `Member.java` 를 생성했다. 다수 테이블이 생성될 수 있기 때문에 파일로 분리한다.
 
 ```java
 @Entity // Member 객체와 DB 테이블을 매핑. JPA가 관리
@@ -1762,7 +1762,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
 
 ## 9. 가입 데이터 — DTO (MemberForm)
 
-`model` 아래 `dto` 폴더를 생성하고 `MemberForm.java` 를 만든다.
+`model` 아래 `dto` 폴더를 생성하고 `MemberForm.java` 를 만들었다.
 
 ```java
 @Data // set/get/tostring 등 필수 메서드 자동 생성
@@ -1822,7 +1822,7 @@ public class MemberService {
 
 ## 11. 회원가입 컨트롤러
 
-기존 `MemberController.java` 에 추가한다.
+기존 `MemberController.java` 에 추가했다.
 
 ```java
 @Autowired
@@ -1861,7 +1861,7 @@ id | name   | password                                                     | rol
 
 ## 12. 로그인 연결 — UserDetailsService
 
-기존 `MemberService.java` 에 **`implements UserDetailsService`** 를 추가한다.
+기존 `MemberService.java` 에 **`implements UserDetailsService`** 를 추가했다.
 시큐리티에 **회원 조회 방법**을 제공하는 부분이다.
 
 ```java
@@ -1939,7 +1939,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
 
 ## 14. 로그아웃 설정
 
-기존 `SecurityConfig.java` 의 `.formLogin(...)` 뒤에 이어서 추가한다.
+기존 `SecurityConfig.java` 의 `.formLogin(...)` 뒤에 이어서 추가했다.
 (주의 : `.permitAll());` 의 마지막 `;` 를 지우고 이어서 작성)
 
 ```java
@@ -1983,7 +1983,7 @@ spring.datasource.password=본인_MySQL_비밀번호
 > PDF는 `application-secret.properties` 를 쓰지만 원리는 같다 —
 > **비밀번호를 별도 파일로 빼고, 그 파일을 `.gitignore` 에 등록**하는 것.
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 항목 | 핵심 |
 | ---- | ---- |
@@ -2021,7 +2021,7 @@ spring.datasource.password=본인_MySQL_비밀번호
 
 ### 1단계. remember-me 추가 — SecurityConfig
 
-`.logout(...)` 뒤에 이어서 작성한다.
+`.logout(...)` 뒤에 이어서 작성했다.
 
 ```java
 .rememberMe(remember -> remember // 5주차 연습문제 ① : 로그인 상태 유지
@@ -2041,7 +2041,7 @@ spring.datasource.password=본인_MySQL_비밀번호
 체크 후 로그인  →  remember-me 7일  →  JSESSIONID 삭제  →  자동 로그인 ✓
 ```
 
-**세션과 remember-me 쿠키는 별개다.** 브라우저를 닫으면 JSESSIONID는 사라지지만,
+**세션과 remember-me 쿠키는 별개라는 것**을 새롭게 알게 되었다. 브라우저를 닫으면 JSESSIONID는 사라지지만,
 remember-me 쿠키는 7일간 남아 있어서 다시 접속할 때 시큐리티가 그 쿠키로 **세션을 새로 만들어 준다.**
 
 **검증 결과** — 로그인 시 발급된 쿠키
@@ -2060,7 +2060,7 @@ Set-Cookie: remember-me=c3R1ZGVudDE6MTc5MTM0ODA3Nzc4MDpTSEEyNTY6MGRiOWJjOGUwMzkw
 
 ### 2단계. 비밀번호 확인 검증 — MemberService
 
-`signup()` 의 **가장 앞**에 넣는다. 중복 확인보다 먼저 막아야 DB 조회조차 하지 않는다.
+`signup()` 의 **가장 앞**에 넣었다. 중복 확인보다 먼저 막아야 DB 조회조차 하지 않는다.
 
 ```java
 public Member signup(MemberForm form) {
@@ -2109,15 +2109,15 @@ DB 확인   : select count(*) from member where username='student3';  →  0
 | 7 | 상태 유지 체크 후 로그인 | `remember-me` 쿠키 7일 발급 |
 | 8 | 비밀번호 확인 불일치 | 오류 메시지 + DB 저장 0건 |
 
-이 과제로 확인한 것은 **세션과 쿠키는 별개의 저장소라는 점**(하나가 사라져도 다른 하나로 복구 가능),
-그리고 **검증은 DB에 닿기 전에 해야 한다는 점**이다.
+이 과제를 하면서 **세션과 쿠키는 별개의 저장소라는 점**(하나가 사라져도 다른 하나로 복구 가능),
+그리고 **검증은 DB에 닿기 전에 해야 한다는 점**을 새롭게 알게 되었다.
 
 ---
 
 # 6주차 수업 내용
 
-6주차는 **권한(ROLE)에 따라 접근을 제어하고, 관리자 페이지를 분리**하는 것이 목표다.
-5주차가 "너 누구야?"(**인증**)였다면, 6주차는 **"너 이거 해도 돼?"(인가)** 다.
+6주차에는 **권한(ROLE)에 따라 접근을 제어하고, 관리자 페이지를 분리하는 방법**을 배웠다.
+5주차가 "너 누구야?"(**인증**)였다면, 6주차는 **"너 이거 해도 돼?"(인가)** 라는 것을 알게 되었다.
 
 ## 1. 접근 제어 실패 — OWASP A01
 
@@ -2203,7 +2203,7 @@ resources/templates/
 </li>
 ```
 
-> ⚠️ **메뉴를 숨겨도 주소(URL) 직접 입력은 막지 못한다!** — 뒤에서 직접 뚫어본다.
+> ⚠️ **메뉴를 숨겨도 주소(URL) 직접 입력은 막지 못한다!** — 뒤에서 직접 뚫어 봤다.
 
 ### ③ 내 권한 배지
 
@@ -2250,7 +2250,7 @@ public String mypage(Principal principal, Model model) { // 현재 로그인 사
 
 ## 6. ROLE 과 권한(Authority)
 
-5주차 `MemberService.loadUserByUsername()` 의 이 줄을 다시 보자.
+5주차 `MemberService.loadUserByUsername()` 의 이 줄을 다시 봤다.
 
 ```java
 .roles(member.getRole())  // "USER" 가 ROLE_USER 로 변환
@@ -2400,7 +2400,7 @@ public String changeRole(@PathVariable Long id, @RequestParam String role,
 
 여기까지 하면 관리자 기능이 완성된 것 같다. **그런데 정말 관리자만 쓸 수 있을까?**
 
-`student1 (USER)` 로 로그인한 뒤, 메뉴에 관리자는 없지만 **주소창에 직접 입력**해본다.
+`student1 (USER)` 로 로그인한 뒤, 메뉴에 관리자는 없지만 **주소창에 직접 입력**해 봤다.
 
 ```
 /admin/members  →  회원 관리 화면이 그대로 열린다
@@ -2540,7 +2540,7 @@ URL    .requestMatchers(...).hasRole("ADMIN")      ← 메서드 형태
 메서드 @PreAuthorize("hasRole('ADMIN')")           ← 문자열
 ```
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 항목 | 핵심 |
 | ---- | ---- |
@@ -2673,8 +2673,8 @@ PDF 29p 기대 결과표와 정확히 일치한다.
 | ② `/testdb` 제한 | `config/SecurityConfig.java` | `hasAnyRole("ADMIN","MANAGER")` |
 | 추가 도전 | `templates/index.html` | `sec:authorize="hasAnyRole(...)"` |
 
-이 과제로 확인한 것은 **검사는 화면이 아니라 서비스에 넣어야 한다는 점**(어느 경로로 호출해도 막힘),
-그리고 **권한이 바뀐 회원은 다시 로그인해야 적용된다는 점**이다.
+이 과제를 하면서 **검사는 화면이 아니라 서비스에 넣어야 한다는 점**(어느 경로로 호출해도 막힘),
+그리고 **권한이 바뀐 회원은 다시 로그인해야 적용된다는 점**을 새롭게 알게 되었다.
 
 > ⚠️ 관리자 계정 `admin / 1234` 는 **실습용**이다. 실제 서비스는 강한 비밀번호 + 별도 관리가 필요하다.
 
@@ -2682,8 +2682,8 @@ PDF 29p 기대 결과표와 정확히 일치한다.
 
 # 7주차 수업 내용
 
-7주차는 **지난주 회원 관리 기능을 JSON API 로 바꾸는 것**이 목표다.
-6주차까지는 서버가 HTML 화면을 완성해서 보냈다면, 이번 주는 **데이터(JSON)만 보낸다.**
+7주차에는 **지난주 회원 관리 기능을 JSON API 로 바꾸는 방법**을 배웠다.
+6주차까지는 서버가 HTML 화면을 완성해서 보냈는데, 이번 주에는 **데이터(JSON)만 보내는 방식**을 새롭게 알게 되었다.
 
 ## 1. API 란
 
@@ -2745,7 +2745,7 @@ JSON 읽는 법
 
 ## 4. 첫 번째 API (단계 1)
 
-`controller` 폴더에 `MemberApiController.java` 를 생성한다.
+`controller` 폴더에 `MemberApiController.java` 를 생성했다.
 
 ```java
 @RestController // 화면(HTML) 대신 데이터(JSON)를 응답하는 컨트롤러
@@ -2781,7 +2781,7 @@ GET /api/hello
 
 ## 5. 내 정보 API — ⚠ 비밀번호가 보인다 (단계 2)
 
-6주차 `/mypage` 와 같은 방법으로 만들어 본다.
+6주차 `/mypage` 와 같은 방법으로 만들어 봤다.
 
 ```java
 @GetMapping("/me") // 내 정보 API : GET /api/me (로그인 필요)
@@ -2817,7 +2817,7 @@ student1 로 로그인하고 `/api/me` 에 접속하면 —
 
 **해결 : 응답용 객체를 따로 만든다 → 응답 DTO**
 
-`model/dto` 폴더에 `MemberResponse.java` 를 생성한다.
+`model/dto` 폴더에 `MemberResponse.java` 를 생성했다.
 
 ```java
 // API 응답용 DTO : 화면(JSON)에 내보낼 값만 담는다 → password 는 빠진다
@@ -2830,7 +2830,7 @@ public record MemberResponse(Long id, String username, String name, String role)
 }
 ```
 
-`/api/me` 를 고친다.
+`/api/me` 를 고쳤다.
 
 ```java
 public MemberResponse me(Principal principal) { // 반환형 Member → MemberResponse
@@ -2895,7 +2895,7 @@ Authorization 을 **No Auth** 로 두고 `/api/me` 를 호출하면 본문에 **
 
 ## 9. API 보안 설정 (단계 4)
 
-`SecurityConfig.java` 의 `.rememberMe(...)` 뒤에 추가한다.
+`SecurityConfig.java` 의 `.rememberMe(...)` 뒤에 추가했다.
 (주의 : 앞 줄 끝의 `;` 를 지우고 이어서 작성)
 
 ```java
@@ -2914,7 +2914,7 @@ GET /api/me  (인증 없음)        → 401   (본문 없음)
 GET /api/me  (Basic student1)   → 200   {"id":1,"username":"student1","name":"홍길동","role":"USER"}
 ```
 
-브라우저(로그인 상태)도 그대로 200 이다. 화면 페이지는 여전히 로그인 화면으로 이동한다.
+브라우저(로그인 상태)도 그대로 200 이다. 화면 페이지는 여전히 로그인 화면으로 이동했다.
 
 ## 10. REST 주소 규칙
 
@@ -3022,7 +3022,7 @@ public ResponseEntity<MemberResponse> create(@RequestBody MemberForm form) {
 }
 ```
 
-`MemberService.signup()` 첫 줄에 **빈 값 검사**를 넣는다.
+`MemberService.signup()` 첫 줄에 **빈 값 검사**를 넣었다.
 JSON 요청에는 HTML 의 `required` 검사가 없기 때문이다.
 
 ```java
@@ -3053,7 +3053,7 @@ POST "role":"ADMIN" 추가  : 201  {"id":6,"username":"sneaky","name":"몰래","
 
 ## 14. 관리자 API — 수정·삭제 (단계 7)
 
-`model/dto` 에 `RoleRequest.java` 를 생성한다.
+`model/dto` 에 `RoleRequest.java` 를 생성했다.
 
 ```java
 // 권한 변경 요청 DTO : 본문 {"role": "ADMIN"} 을 받는다
@@ -3108,7 +3108,7 @@ public ResponseEntity<Void> delete(@PathVariable Long id) {
 
 ## 15. 화면에서 API 사용하기 (단계 8)
 
-기존 `AdminController.java` 에 추가한다.
+기존 `AdminController.java` 에 추가했다.
 
 ```java
 @GetMapping("/members-api") // 우리가 만든 JSON API 를 fetch 로 사용하는 회원 관리 화면
@@ -3117,7 +3117,7 @@ public String membersApi() {
 }
 ```
 
-**제공 코드를 먼저 복사한다.** (7주차 제공코드)
+**제공 코드를 먼저 복사했다.** (7주차 제공코드)
 
 | 파일 | 내용 |
 | ---- | ---- |
@@ -3167,7 +3167,7 @@ GET   /api/admin/members/9999    404   (본문 없음)
 
 > 같은 API, **인증 방법만 다르다.**
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 항목 | 핵심 |
 | ---- | ---- |
@@ -3259,7 +3259,7 @@ GET /api/admin/members?keyword=관리     ← 이름으로도 검색된다
 
 ### 4단계. 오류 처리 한 곳에 모으기 — ApiExceptionHandler
 
-`controller` 폴더에 `ApiExceptionHandler.java` 를 만든다.
+`controller` 폴더에 `ApiExceptionHandler.java` 를 만들었다.
 
 ```java
 // 등록·수정·삭제마다 반복되던 try-catch 를 여기 한 곳에서 처리한다.
@@ -3340,15 +3340,15 @@ DELETE 없는 회원           : 400  {"error":"회원이 존재하지 않습니
 | ① 검색 | `controller/AdminApiController.java` | `@RequestParam(required = false)` |
 | ② 오류 통합 | `controller/ApiExceptionHandler.java` | `@RestControllerAdvice` (신규) |
 
-이 과제로 확인한 것은 **메서드 이름만으로 검색 쿼리가 만들어진다는 점**,
-그리고 **반복되는 예외 처리는 한 곳으로 모을 수 있고, 모은 뒤에도 응답은 그대로여야 한다는 점**이다.
+이 과제를 하면서 **메서드 이름만으로 검색 쿼리가 만들어진다는 점**,
+그리고 **반복되는 예외 처리는 한 곳으로 모을 수 있고, 모은 뒤에도 응답은 그대로여야 한다는 점**을 새롭게 알게 되었다.
 
 ---
 
 # 9주차 수업 내용
 
-9주차는 **게시판(CRUD)** 을 만들고, **본인이 쓴 글만 수정·삭제**할 수 있게 하는 것이 목표다.
-기말 범위는 **오늘 만든 게시판을 기준으로 기능을 확장**한다.
+9주차에는 **게시판(CRUD)** 을 만들고, **본인이 쓴 글만 수정·삭제**할 수 있게 하는 방법을 배웠다.
+기말 범위는 **이번에 만든 게시판을 기준으로 기능을 확장**한다는 것도 알게 되었다.
 
 | 주차 | 게시판에 더해지는 것 |
 | ---- | -------------------- |
@@ -3378,7 +3378,7 @@ DELETE 없는 회원           : 400  {"error":"회원이 존재하지 않습니
 
 ## 2. 제공 화면과 컨트롤러의 약속
 
-제공 코드를 먼저 복사한다. `pom.xml` 은 그대로 두고 **자바 코드만** 작성한다.
+제공 코드를 먼저 복사했다. `pom.xml` 은 그대로 두고 **자바 코드만** 작성했다.
 
 | 파일 | 역할 |
 | ---- | ---- |
@@ -3424,7 +3424,7 @@ DELETE 없는 회원           : 400  {"error":"회원이 존재하지 않습니
 
 ## 4. 글 엔티티 — Post.java (단계 1)
 
-`model/domain` 폴더에 `Post.java` 를 만든다. 4주차 `TestDB`, 5주차 `Member` 와 같은 방식이고,
+`model/domain` 폴더에 `Post.java` 를 만들었다. 4주차 `TestDB`, 5주차 `Member` 와 같은 방식이고,
 **작성자 연결(`@ManyToOne`)만 새로 등장**한다.
 
 ```java
@@ -3505,7 +3505,7 @@ Hibernate: alter table posts add constraint FK... foreign key (member_id) refere
 
 ## 5. 글쓰기 준비 — PostForm, PostRepository (단계 2)
 
-`model/dto` 에 `PostForm.java`, `model/repository` 에 `PostRepository.java` 를 만든다.
+`model/dto` 에 `PostForm.java`, `model/repository` 에 `PostRepository.java` 를 만들었다.
 
 ```java
 @Data
@@ -3532,7 +3532,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 
 ## 6. 글쓰기 서비스 — PostService (단계 2)
 
-`model/service` 에 `PostService.java` 를 만든다. 글쓰기 순서는 **① 검사 → ② 작성자 찾기 → ③ 저장**이다.
+`model/service` 에 `PostService.java` 를 만들었다. 글쓰기 순서는 **① 검사 → ② 작성자 찾기 → ③ 저장**이다.
 
 ```java
 @Service // 게시판 서비스
@@ -3575,7 +3575,7 @@ public class PostService {
 
 ## 7. 게시판 컨트롤러 — BoardController (단계 2)
 
-`controller` 에 `BoardController.java` 를 만든다.
+`controller` 에 `BoardController.java` 를 만들었다.
 
 ```java
 @Controller // 게시판 화면 컨트롤러
@@ -3689,7 +3689,7 @@ public String detail(@PathVariable Long id, Model model) {
 
 ### 서비스 — JPA 의 변경 감지(Dirty Checking)
 
-JPA 에는 **`update()` 같은 수정 전용 메서드가 없다.**
+JPA 에는 **`update()` 같은 수정 전용 메서드가 없다**는 것을 새롭게 알게 되었다.
 **조회한 엔티티의 값을 바꾸고 `save()`** 하면 DB 에 반영된다.
 
 ```java
@@ -3791,7 +3791,7 @@ public String delete(@PathVariable Long id) {
 - **삭제는 본인 또는 관리자** (규칙 위반 글 정리)
 
 **왜 URL 규칙(`SecurityConfig`)으로는 못 할까?**
-`/board/2/edit` 의 주인이 누구인지는 **DB 를 봐야 안다.** 글마다 주인이 다르므로 **서비스 코드**에서 확인한다.
+`/board/2/edit` 의 주인이 누구인지는 **DB 를 봐야 안다.** 글마다 주인이 다르므로 **서비스 코드**에서 확인했다.
 
 | 구분 | 6주차 관리자 페이지 | 9주차 게시글 |
 | ---- | ------------------- | ------------ |
@@ -3800,7 +3800,7 @@ public String delete(@PathVariable Long id) {
 | 화면 | 관리자 메뉴 숨김 | 수정·삭제 버튼 숨김 |
 | 실패 시 | 403 | 403 |
 
-`PostService` 를 수정한다.
+`PostService` 를 수정했다.
 (import : `org.springframework.security.access.AccessDeniedException`, `org.springframework.security.core.Authentication`, `org.springframework.security.core.context.SecurityContextHolder`)
 
 ```java
@@ -3869,7 +3869,7 @@ private boolean isAdmin() { // 로그인한 사람이 관리자(ROLE_ADMIN)인�
 > **화면(버튼 숨김) + 서비스(본인 확인) = 이중 확인.**
 > 화면만 막으면 주소로 뚫리고, 서버만 막으면 사용자가 눌러 보고 나서야 403 을 만난다.
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 항목 | 핵심 |
 | ---- | ---- |
@@ -3913,7 +3913,7 @@ private boolean isAdmin() { // 로그인한 사람이 관리자(ROLE_ADMIN)인�
 
 ### 1단계. 조회수 증가 메서드 — PostService
 
-상세 보기 전용 `read()` 를 만든다. **찾고 → 값을 1 올리고 → 저장**한다.
+상세 보기 전용 `read()` 를 만들었다. **찾고 → 값을 1 올리고 → 저장**한다.
 수정 때 배운 것처럼 id 가 있으니 `save()` 는 **UPDATE** 가 된다.
 
 ```java
@@ -3929,7 +3929,7 @@ public Post read(Long id) { // [9주차 연습문제 ①] 상세 보기 : 조회
 
 ### 2단계. 상세 화면에서 read() 사용 — BoardController
 
-`detail()` 에서 **한 줄만** 바꾼다.
+`detail()` 에서 **한 줄만** 바꿨다.
 
 ```java
 @GetMapping("/{id}") // 상세 : GET /board/3 (누구나)
@@ -3963,7 +3963,7 @@ List<Post> findByAuthor_UsernameOrderByIdDesc(String username);
 > `_` (밑줄) 은 **객체 안으로 한 단계 들어간다**는 표시다. `author` → `username`.
 > `@ManyToOne` 으로 연결해 두었기 때문에 가능한 이름이다.
 
-`PostService` 에 감싸는 메서드를 추가한다.
+`PostService` 에 감싸는 메서드를 추가했다.
 
 ```java
 public List<Post> findMyPosts(String username) { // [9주차 연습문제 ②] 내가 쓴 글
@@ -4032,15 +4032,15 @@ public String myPosts(Principal principal, Model model) {
 | ② 내가 쓴 글 | `PostRepository.findByAuthor_UsernameOrderByIdDesc` | 이름만으로 JOIN + 정렬 |
 | ② 내가 쓴 글 | `BoardController.myPosts()` | 목록 화면 재사용 + `listTitle` |
 
-이 과제로 확인한 것은 **조회수처럼 값만 바꾸는 것도 `save()` 의 UPDATE 로 처리된다는 점**,
-그리고 **`@ManyToOne` 으로 연결해 두면 메서드 이름(`Author_Username`)만으로 작성자 기준 검색이 된다는 점**이다.
+이 과제를 하면서 **조회수처럼 값만 바꾸는 것도 `save()` 의 UPDATE 로 처리된다는 점**,
+그리고 **`@ManyToOne` 으로 연결해 두면 메서드 이름(`Author_Username`)만으로 작성자 기준 검색이 된다는 점**을 새롭게 알게 되었다.
 
 ---
 
 # 10주차 수업 내용
 
-10주차는 **지난주 게시판에 기능 3개(페이징 · 검색 · 댓글)를 더하는 것**이 목표다.
-기말 범위는 9주차 게시판을 기준으로 이렇게 기능을 넓혀 간다.
+10주차에는 **지난주 게시판에 기능 3개(페이징 · 검색 · 댓글)를 더하는 방법**을 배웠다.
+9주차 게시판을 기준으로 이렇게 기능을 넓혀 갔다.
 
 | 주차 | 게시판에 더해지는 것 |
 | ---- | -------------------- |
@@ -4051,7 +4051,7 @@ public String myPosts(Principal principal, Model model) {
 
 ## 1. 제공 화면과 컨트롤러의 약속 (단계 0)
 
-`10주차_제공코드` 폴더의 파일을 **9주차 화면 위에 덮어쓴다.** 덮어써도 지금 상태 그대로 동작하고,
+`10주차_제공코드` 폴더의 파일을 **9주차 화면 위에 덮어썼다.** 덮어써도 지금 상태 그대로 동작하고,
 페이지 번호·댓글 영역은 **컨트롤러가 값을 넘겨줄 때** 나타난다.
 
 | 파일 | 바뀐 것 |
@@ -4071,7 +4071,7 @@ public String myPosts(Principal principal, Model model) {
 
 ### 글이 많아지면? — 테스트 글 105개
 
-MySQL 확장에서 `10주차_테스트글_105개.sql` 을 실행한다.
+MySQL 확장에서 `10주차_테스트글_105개.sql` 을 실행했다.
 
 - 관리자 이름으로 **"테스트 글 1 ~ 105"** 가 생긴다 (직접 쓴 글 3개와 합쳐 **108개**)
 - **8번째 글마다** 내용에 "스프링 스터디 모집" (검색 실습용, 13개)
@@ -4094,7 +4094,7 @@ FROM seq;
 | 화면에 그리기 | 105줄 이상 | 10줄 + 페이지 번호 |
 | 글이 1만 개라면 | 1만 줄, 점점 느려짐 | 언제나 10줄 |
 
-→ 보는 건 위쪽 10개뿐인데 나머지는 낭비다. **10개씩 나눠서 꺼내 보자.**
+→ 보는 건 위쪽 10개뿐인데 나머지는 낭비다. **그래서 10개씩 나눠서 꺼내는 방법(페이징)을 배웠다.**
 
 ## 2. 페이징 개념 — Pageable 과 Page
 
@@ -4103,7 +4103,7 @@ FROM seq;
 - **`Pageable`** : 몇 번째 페이지, 몇 개씩, 어떤 순서로 (**요청**)
 - **`Page`** : 이번 페이지의 글 + 페이지 정보 (**결과**)
 
-`PageRequest.of(페이지, 개수, 정렬)` 로 만든다. **페이지 번호는 0 부터** (화면에는 1 부터).
+`PageRequest.of(페이지, 개수, 정렬)` 로 만들었다. **페이지 번호는 0 부터** (화면에는 1 부터).
 
 | 주소 | page | SQL (최신순) | 보이는 글 |
 | ---- | ---- | ------------ | --------- |
@@ -4117,7 +4117,7 @@ FROM seq;
 
 ### ① 서비스 — PostService
 
-`findById()` 위에 추가한다. (import : `org.springframework.data.domain.Page`, `org.springframework.data.domain.PageRequest`)
+`findById()` 위에 추가했다. (import : `org.springframework.data.domain.Page`, `org.springframework.data.domain.PageRequest`)
 
 ```java
 public static final int PAGE_SIZE = 10; // 한 페이지에 보여 줄 글 수
@@ -4258,7 +4258,7 @@ public Page<Post> findPage(String keyword, int page) {
 | `" 스터디 "` | `search("스터디", pageable)` | `trim()` 으로 앞뒤 공백 제거 후 검색 |
 
 > **같은 `pageable` 을 넘긴다** → 검색 결과도 10개씩, 최신순.
-> 매개변수를 바꿨으므로 컨트롤러에서 컴파일 오류가 난다 → 계속 수정한다.
+> 매개변수를 바꿨으므로 컨트롤러에서 컴파일 오류가 난다 → 계속 수정했다.
 
 ### ③ 컨트롤러 — list() 에 keyword 추가
 
@@ -4352,7 +4352,7 @@ DB 입장에서 `' OR 1=1 --` 는 그냥 **11글자짜리 문자열 값**이다.
 
 ## 7. 댓글 엔티티 — Comment.java (단계 3)
 
-`model/domain` 에 `Comment.java` 를 만든다.
+`model/domain` 에 `Comment.java` 를 만들었다.
 
 ```java
 @Entity // 댓글 엔티티 : comments 테이블
@@ -4642,7 +4642,7 @@ public String delete(@PathVariable Long postId, @PathVariable Long id) {
 
 ### 코드 돋보기 : 주인과 cascade
 
-글 ↔ 댓글을 **양쪽에서** 연결한다 (양방향).
+글 ↔ 댓글을 **양쪽에서** 연결했다 (양방향).
 
 - `Comment.post` : **외래 키를 가진 쪽 = 주인** → DB 에 저장
 - `Post.comments` : 읽기만 → `mappedBy = "post"`
@@ -4658,7 +4658,7 @@ public String delete(@PathVariable Long postId, @PathVariable Long id) {
 
 ## 11. 글 삭제 정리 (단계 5)
 
-`Post.java` 에 추가한다. (import : `java.util.ArrayList`, `java.util.List`, `lombok.EqualsAndHashCode`, `lombok.ToString`)
+`Post.java` 에 추가했다. (import : `java.util.ArrayList`, `java.util.List`, `lombok.EqualsAndHashCode`, `lombok.ToString`)
 
 ```java
 // 글 1개 → 댓글 여러 개 (1 : N). 글을 지우면 댓글도 함께 지운다
@@ -4702,7 +4702,7 @@ Hibernate: delete from comments where id=?
 Hibernate: delete from posts where id=?      ← 그다음 글
 ```
 
-→ 회원은 함께 지우면 안 된다. **500 대신 안내 메시지로 막아 보자.**
+→ 회원은 함께 지우면 안 된다. **500 대신 안내 메시지로 막아 봤다.**
 
 ## 12. 회원 삭제 정리 (단계 6)
 
@@ -4786,7 +4786,7 @@ DELETE /api/admin/members/4  (admin)
 | `@BatchSize` | `post_id IN (...)` 으로 묶어서 |
 | 댓글 수 컬럼 | 숫자를 저장해 두고 그대로 |
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 항목 | 핵심 |
 | ---- | ---- |
@@ -4838,7 +4838,7 @@ DELETE /api/admin/members/4  (admin)
 
 ### 1단계. 내가 쓴 글을 Page 로 — PostRepository
 
-9주차에 만든 `List` 메서드를 **Pageable 을 받는 메서드로 바꾼다.**
+9주차에 만든 `List` 메서드를 **Pageable 을 받는 메서드로 바꿨다.**
 **메서드 이름 조회도 마지막에 `Pageable` 만 더하면 `Page` 가 된다.**
 
 ```java
@@ -5000,16 +5000,16 @@ public String list(@RequestParam(defaultValue = "0") int page,
 | ① | `PostRepository.findByAuthor_Username(…, Pageable)`, `PostService.findMyPage()`, `BoardController.myPosts()` | 내가 쓴 글 페이징 + `pageUrl` |
 | ② | `PostRepository.searchByWriter()`, `PostService.findPage(type, …)`, `BoardController.list()` | 작성자 검색 + `type` |
 
-이 과제로 확인한 것은 **메서드 이름 조회든 JPQL 이든 마지막에 `Pageable` 만 더하면 페이징이 된다는 점**,
-그리고 **`p.author.name` 처럼 객체를 따라가면 JOIN 을 직접 쓰지 않아도 된다는 점**이다.
+이 과제를 하면서 **메서드 이름 조회든 JPQL 이든 마지막에 `Pageable` 만 더하면 페이징이 된다는 점**,
+그리고 **`p.author.name` 처럼 객체를 따라가면 JOIN 을 직접 쓰지 않아도 된다는 점**을 새롭게 알게 되었다.
 
 ---
 
 # 11주차 수업 내용
 
-11주차는 **지난주 게시판을 "특강·스터디 모집글" 로 키우는 것**이 목표다.
-모집글에 **포스터 이미지**를 올리고, 마음에 드는 모집글을 **신청 바구니**에 담았다가 **한 번에 신청 확정**한다.
-이때 "일부만 신청되는" 문제를 직접 만나고, **트랜잭션(`@Transactional`)** 으로 해결한다.
+11주차에는 **지난주 게시판을 "특강·스터디 모집글" 로 키우는 방법**을 배웠다.
+모집글에 **포스터 이미지**를 올리고, 마음에 드는 모집글을 **신청 바구니**에 담았다가 **한 번에 신청 확정**하는 기능을 만들었다.
+이때 "일부만 신청되는" 문제를 직접 만났고, **트랜잭션(`@Transactional`)** 으로 해결할 수 있다는 것을 새롭게 알게 되었다.
 
 | 주차 | 신청기에 더해지는 것 |
 | ---- | -------------------- |
@@ -5021,7 +5021,7 @@ public String list(@RequestParam(defaultValue = "0") int page,
 
 ## 1. 제공 코드와 컨트롤러의 약속 (단계 0)
 
-`11주차_제공코드` 폴더의 파일을 복사한다.
+`11주차_제공코드` 폴더의 파일을 복사했다.
 
 | 파일 | 하는 일 |
 | ---- | ------- |
@@ -5064,7 +5064,7 @@ public String list(@RequestParam(defaultValue = "0") int page,
 
 ### ① 엔티티 — Post.java
 
-기존 `Post.java` 의 맨 아래(댓글 목록 다음)에 추가한다.
+기존 `Post.java` 의 맨 아래(댓글 목록 다음)에 추가했다.
 
 ```java
 private List<Comment> comments = new ArrayList<>();
@@ -5095,7 +5095,7 @@ public int getRemaining() { return isRecruit() ? capacity - appliedCount : 0; } 
 
 ### ② 화면 덮어쓰기 · 재시작
 
-제공 `templates/board/` 화면 3개(list · detail · form)를 덮어쓰고 재시작 → 터미널에서 **칸 추가**를 확인한다.
+제공 `templates/board/` 화면 3개(list · detail · form)를 덮어쓰고 재시작 → 터미널에서 **칸 추가**를 확인했다.
 
 ```
 Hibernate: alter table posts add column applied_count integer not null
@@ -5117,14 +5117,14 @@ Hibernate: alter table posts add column poster_file varchar(255)
 
 ### ③ 폼 · 서비스 — PostForm, PostService
 
-`PostForm.java` 에 추가한다.
+`PostForm.java` 에 추가했다.
 
 ```java
 // [11주차] 단계 1 : 모집 인원 (input name="capacity", 비우면 null = 일반 글)
 private Integer capacity;
 ```
 
-`PostService.java` 두 곳에 추가한다.
+`PostService.java` 두 곳에 추가했다.
 
 ```java
 // ① write() 안 : 작성 시간 다음 줄
@@ -5157,7 +5157,7 @@ private void validate(PostForm form) {
 | 4 | admin | 모집 인원 0 또는 101 | "모집 인원은 1~100명으로 입력하세요." | ✅ 서버가 막는다 |
 | 5 | - | 검색 · 페이지 · 댓글 | 그대로 동작 | ✅ |
 
-> 상세의 **바구니 담기** 버튼은 아직 404 → 단계 3 에서 만든다.
+> 상세의 **바구니 담기** 버튼은 아직 404 → 단계 3 에서 만들었다.
 
 → 모집글에 **포스터 이미지**를 붙이자.
 
@@ -5179,14 +5179,14 @@ private void validate(PostForm form) {
 
 ### ① 폼 · 서비스 — PostForm, PostService
 
-`PostForm.java` 에 추가한다. (import : `org.springframework.web.multipart.MultipartFile`)
+`PostForm.java` 에 추가했다. (import : `org.springframework.web.multipart.MultipartFile`)
 
 ```java
 // [11주차] 단계 2 : 포스터 이미지 (input type="file" name="poster")
 private MultipartFile poster;
 ```
 
-`PostService.java` 두 곳에 추가한다.
+`PostService.java` 두 곳에 추가했다.
 
 ```java
 // ① 필드 (memberRepository 아래)
@@ -5227,7 +5227,7 @@ return storedName;                                                // → DB 에�
 
 ### ③ 이미지 보여 주기 — WebConfig, SecurityConfig
 
-`config` 폴더에 `WebConfig.java` 를 만든다.
+`config` 폴더에 `WebConfig.java` 를 만들었다.
 
 ```java
 @Configuration // [11주차] 단계 2 : 업로드한 파일을 주소로 보여 주는 설정
@@ -5245,7 +5245,7 @@ public class WebConfig implements WebMvcConfigurer {
 | `addResourceHandler("/uploads/**")` | 이 **주소**로 요청이 오면 |
 | `addResourceLocations("file:uploads/")` | 이 **폴더**에서 파일을 찾아 보내 준다 (`file:` = 컴퓨터의 폴더, `classpath:` 가 아님) |
 
-기존 `SecurityConfig.java` 의 게시판 줄 아래에 추가한다.
+기존 `SecurityConfig.java` 의 게시판 줄 아래에 추가했다.
 
 ```java
 .requestMatchers("/board", "/board/{id:\\d+}").permitAll()
@@ -5281,7 +5281,7 @@ public class WebConfig implements WebMvcConfigurer {
 
 ### ④ 업로드 크기 설정 — application.properties
 
-맨 아래에 추가한다.
+맨 아래에 추가했다.
 
 ```properties
 # [11주차] 단계 2 : 파일 업로드 크기 (기본값 : 파일 1MB, 요청 전체 10MB)
@@ -5334,7 +5334,7 @@ poster.addEventListener('change', () => {
 
 ### ① 서비스 — PostService
 
-`findById()` 위에 추가한다. (import : `java.util.Collection`)
+`findById()` 위에 추가했다. (import : `java.util.Collection`)
 
 ```java
 // [11주차] 단계 3 : 바구니에 담긴 글들 (번호 목록으로 한 번에)
@@ -5351,7 +5351,7 @@ public List<Post> findAllById(Collection<Long> ids) {
 
 ### ② 컨트롤러 — CartController
 
-`controller` 폴더에 `CartController.java` 를 만든다.
+`controller` 폴더에 `CartController.java` 를 만들었다.
 
 ```java
 @Controller // [11주차] 단계 3 : 신청 바구니 (세션에 모집글 번호를 담아 둔다)
@@ -5457,7 +5457,7 @@ public class CartController {
 
 ### ① 신청 엔티티 — Enrollment.java
 
-`domain` 폴더에 만든다.
+`domain` 폴더에 만들었다.
 
 ```java
 @Entity // [11주차] 단계 4 : 신청 내역 (회원 1명이 모집글 1개에 신청) : enrollments 테이블
@@ -5679,7 +5679,7 @@ Creating new transaction with name [...SimpleJpaRepository.findById]   ← ③ C
 
 ## 12. @Transactional 적용 (단계 5)
 
-`EnrollmentService.java` 의 `confirm()` 위에 **한 줄** 추가한다. (import : `org.springframework.transaction.annotation.Transactional`)
+`EnrollmentService.java` 의 `confirm()` 위에 **한 줄** 추가했다. (import : `org.springframework.transaction.annotation.Transactional`)
 
 ```java
 // 단계 4 : 바구니의 모집글을 한 번에 신청 확정
@@ -5768,7 +5768,7 @@ postRepository.save(post); // ← @Transactional 안에서는 없어도 UPDATE �
 - 오늘은 읽기 쉽게 `save()` 를 남겨 둔다 → **연습 ① 신청 취소에서 빼 본다**
 - 9주차 조회수 `read()` 도 같은 원리로 줄일 수 있다
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 항목 | 핵심 |
 | ---- | ---- |
@@ -5970,7 +5970,7 @@ public String delete(@PathVariable Long id) {
 
 ### 5단계. 회원 삭제 막기 — MemberService
 
-10주차 단계 6 의 검사 아래에 추가한다. 화면(6주차)과 API(7주차)가 **같은 서비스**를 쓰므로 한 번에 해결된다.
+10주차 단계 6 의 검사 아래에 추가했다. 화면(6주차)과 API(7주차)가 **같은 서비스**를 쓰므로 한 번에 해결된다.
 
 ```java
 @Autowired // [11주차 연습문제 ②] 신청 내역이 있는 회원인지 확인
@@ -6035,16 +6035,16 @@ DELETE /api/admin/members/2  (admin)
 | ② | `EnrollmentRepository.existsByPost/existsByMember`, `PostService.delete()`, `BoardController.delete()`, `detail.html` | 신청자 있는 글 막기 + 포스터 파일 삭제 |
 | ② | `MemberService.deleteMember()` | 신청 내역 있는 회원 막기 (API 400) |
 
-이 과제로 확인한 것은 **`@Transactional` 안에서 꺼낸 엔티티는 `save()` 없이 값만 바꿔도 커밋 때 UPDATE 된다는 점(변경 감지)**,
-그리고 **연관 데이터는 "함께 삭제할지, 막을지" 를 데이터의 의미로 정해야 한다는 점** — 그리고 **파일은 DB 처럼 롤백되지 않으니 지우는 순서까지 챙겨야 한다는 점**이다.
+이 과제를 하면서 **`@Transactional` 안에서 꺼낸 엔티티는 `save()` 없이 값만 바꿔도 커밋 때 UPDATE 된다는 점(변경 감지)**,
+**연관 데이터는 "함께 삭제할지, 막을지" 를 데이터의 의미로 정해야 한다는 점**, 그리고 **파일은 DB 처럼 롤백되지 않으니 지우는 순서까지 챙겨야 한다는 점**을 새롭게 알게 되었다.
 
 ---
 
 # 12주차 수업 내용
 
-12주차는 **지난주 신청기에 "새로고침 없이 바뀌는 화면"을 더하는 것**이 목표다.
-누가 신청하면 **열어 둔 모든 화면의 남은 자리가 바로 줄고**, 모집글을 쓴 사람에게는 **"OO님이 신청했습니다" 알림**이 뜬다.
-이때 "롤백됐는데 화면은 줄어드는" **유령 메시지**를 직접 만나고, **커밋 뒤에 보내기(이벤트)** 로 해결한다.
+12주차에는 **지난주 신청기에 "새로고침 없이 바뀌는 화면"을 더하는 방법**을 배웠다.
+누가 신청하면 **열어 둔 모든 화면의 남은 자리가 바로 줄고**, 모집글을 쓴 사람에게는 **"OO님이 신청했습니다" 알림**이 뜨게 만들었다.
+이때 "롤백됐는데 화면은 줄어드는" **유령 메시지**를 직접 만났고, **커밋 뒤에 보내기(이벤트)** 로 해결할 수 있다는 것을 새롭게 알게 되었다.
 
 | 주차 | 신청기에 더해지는 것 |
 | ---- | -------------------- |
@@ -6055,7 +6055,7 @@ DELETE /api/admin/members/2  (admin)
 
 ## 1. 제공 코드와 메시지 약속 (단계 0)
 
-`12주차_제공코드` 폴더의 파일을 복사한다.
+`12주차_제공코드` 폴더의 파일을 복사했다.
 
 | 파일 | 하는 일 |
 | ---- | ------- |
@@ -6184,7 +6184,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
 ### ② 시큐리티 — SecurityConfig
 
-포스터 줄 아래에 추가한다. `/ws` 는 "그 밖의 주소"라서 열지 않으면 **로그인 안 한 화면은 연결할 수 없다** (남은 자리는 비로그인도 봐야 한다).
+포스터 줄 아래에 추가했다. `/ws` 는 "그 밖의 주소"라서 열지 않으면 **로그인 안 한 화면은 연결할 수 없다** (남은 자리는 비로그인도 봐야 한다).
 
 ```java
 .requestMatchers("/uploads/**").permitAll() // [11주차] 포스터 이미지 : 누구나 (올리기는 글쓰기라서 로그인)
@@ -6248,7 +6248,7 @@ Sec-WebSocket-Protocol: v12.stomp
 
 ### ① 메시지 모양 — SeatMessage.java (신규)
 
-`model/dto` 폴더에 생성한다.
+`model/dto` 폴더에 생성했다.
 
 ```java
 package com.example.demo.model.dto;
@@ -6276,7 +6276,7 @@ public record SeatMessage(Long postId, int appliedCount, int capacity, int remai
 
 ### ② 보내기 — EnrollmentService
 
-기존 `EnrollmentService.java` 두 곳에 추가한다.
+기존 `EnrollmentService.java` 두 곳에 추가했다.
 (import : `org.springframework.messaging.simp.SimpMessagingTemplate`, `com.example.demo.model.dto.SeatMessage`)
 
 ```java
@@ -6383,7 +6383,7 @@ JpaTransactionManager : Rolling back JPA transaction on EntityManager           
 
 ### ① 리스너 — RealtimeNotifier.java (신규)
 
-`model/service` 폴더에 생성한다.
+`model/service` 폴더에 생성했다.
 
 ```java
 package com.example.demo.model.service;
@@ -6412,7 +6412,7 @@ public class RealtimeNotifier {
 
 ### ② 이벤트 발행 — EnrollmentService
 
-단계 2 의 줄 두 곳을 바꾼다.
+단계 2 의 줄 두 곳을 바꿨다.
 
 ```java
 import org.springframework.context.ApplicationEventPublisher;   // 추가
@@ -6503,7 +6503,7 @@ Processing SUBSCRIBE destination=/queue/notifications-user2dbd8be0-… session=2
 
 ### ① 메시지 — Notification.java (신규)
 
-`model/dto` 폴더에 생성한다.
+`model/dto` 폴더에 생성했다.
 
 ```java
 package com.example.demo.model.dto;
@@ -6534,7 +6534,7 @@ public void sendNotification(Notification notification) {
 
 ### ③ 이벤트 발행 — EnrollmentService 의 confirm()
 
-이벤트 발행 다음에 추가한다. (import : `com.example.demo.model.dto.Notification`)
+이벤트 발행 다음에 추가했다. (import : `com.example.demo.model.dto.Notification`)
 
 ```java
 eventPublisher.publishEvent(SeatMessage.from(post));
@@ -6607,7 +6607,7 @@ admin 이 **창을 닫았을 때** 신청이 들어오면? → 다시 접속해�
 | 서버 여러 대 | ✘ 서버마다 따로 | 모두 공유 |
 | 어울리는 곳 | 수업 · 작은 서비스 | 실제 운영 서비스 |
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 항목 | 핵심 |
 | ---- | ---- |
@@ -6632,7 +6632,7 @@ admin 이 **창을 닫았을 때** 신청이 들어오면? → 다시 접속해�
 
 ### ① 취소 실시간
 
-11주차 연습 ① **신청 취소**를 실시간으로 만든다.
+11주차 연습 ① **신청 취소**를 실시간으로 만들었다.
 
 - 취소하면 **남은 자리가 다시 늘어난다** (열어 둔 모든 화면)
 - 모집글 쓴 사람에게 **"OO님이 '…' 신청을 취소했습니다."**
@@ -6660,7 +6660,7 @@ admin 이 **창을 닫았을 때** 신청이 들어오면? → 다시 접속해�
 
 ### 1단계. 취소도 이벤트로 — EnrollmentService 의 cancel()
 
-11주차에 만든 `cancel()` 의 인원 감소 다음에 추가한다. **`SeatMessage`, `Notification` 은 수업에서 만든 것을 그대로** 쓴다.
+11주차에 만든 `cancel()` 의 인원 감소 다음에 추가했다. **`SeatMessage`, `Notification` 은 수업에서 만든 것을 그대로** 쓴다.
 
 ```java
 // [11주차 연습문제 ①] 신청 취소 : 신청 내역 삭제 + 신청 인원 - 1 (한 트랜잭션)
@@ -6788,16 +6788,16 @@ insert into comments (member_id,content,created_at,post_id) values (?,?,?,?)   �
 | ① | `EnrollmentService.cancel()` | 남은 자리 + 취소 알림 이벤트 |
 | ② | `CommentService.write()` | **`@Transactional`** 추가 + 댓글 알림 이벤트 |
 
-이 과제로 확인한 것은 **수업에서 만든 메시지 · 리스너 · 화면은 그대로 두고 "이벤트를 던지는 줄"만 더하면 실시간 기능이 늘어난다는 점**,
-그리고 **`@TransactionalEventListener` 는 트랜잭션이 있어야만 움직이므로, 이벤트를 던지는 메서드에 `@Transactional` 이 있는지 꼭 확인해야 한다는 점**이다.
+이 과제를 하면서 **수업에서 만든 메시지 · 리스너 · 화면은 그대로 두고 "이벤트를 던지는 줄"만 더하면 실시간 기능이 늘어난다는 점**,
+그리고 **`@TransactionalEventListener` 는 트랜잭션이 있어야만 움직이므로, 이벤트를 던지는 메서드에 `@Transactional` 이 있는지 꼭 확인해야 한다는 점**을 새롭게 알게 되었다.
 
 ---
 
 # 13주차 수업 내용
 
-13주차는 **지금까지 "혼자 눌러서" 테스트한 신청기를 "30명이 같은 순간" 누르게 해 보는 것**이 목표다.
-혼자 누르면 완벽했던 신청이 동시에 몰리면 **정원 초과 · 숫자 불일치 · 500 · 중복 신청**으로 고장 난다.
-원인(**경쟁 상태**)을 실험으로 확인하고, **비관적 잠금(`FOR UPDATE`)** 으로 정원을, **UNIQUE 제약**으로 중복을 막는다.
+13주차에는 **지금까지 "혼자 눌러서" 테스트한 신청기를 "30명이 같은 순간" 누르게 해 보면서** 동시성 제어를 배웠다.
+혼자 누르면 완벽했던 신청이 동시에 몰리면 **정원 초과 · 숫자 불일치 · 500 · 중복 신청**으로 고장 난다는 것을 새롭게 알게 되었다.
+원인(**경쟁 상태**)을 실험으로 확인했고, **비관적 잠금(`FOR UPDATE`)** 으로 정원을, **UNIQUE 제약**으로 중복을 막는 방법을 배웠다.
 
 | 주차 | 신청기에 더해지는 것 |
 | ---- | -------------------- |
@@ -7175,7 +7175,7 @@ DB 잠금 · UNIQUE 는 **DB 하나를 함께 쓰면 서버가 여러 대여도 
 | UNIQUE (오늘) | DB 의 인덱스 | ✓ |
 | 분산 잠금 · 대기열 | 따로 둔 서버 (Redis 등) | ✓ (DB 부담도 줄인다) |
 
-## 수업에서 확인한 것 정리
+## 이번 주에 배운 것 정리
 
 | 용어 | 한 줄 뜻 | 비유 |
 | ---- | -------- | ---- |
@@ -7223,7 +7223,7 @@ DB 잠금 · UNIQUE 는 **DB 하나를 함께 쓰면 서버가 여러 대여도 
 
 ### 2단계. 번호 순으로 잠그기 — EnrollmentService 의 confirm()
 
-`for` 한 줄만 바꾼다. (import : `java.util.TreeSet`)
+`for` 한 줄만 바꿨다. (import : `java.util.TreeSet`)
 
 ```java
 // [13주차 연습문제 ①] 잠그는 순서 : TreeSet 으로 번호 순 정렬 → 모두 같은 순서로 잠그면 교착 상태가 없다
@@ -7267,5 +7267,5 @@ for (Long postId : new TreeSet<>(postIds)) {
 | 단계 4 | `model/domain/Enrollment.java` | `@UniqueConstraint(columnNames = {"member_id", "post_id"})` |
 | 연습 ① | `EnrollmentService.confirm()` | `for (Long postId : new TreeSet<>(postIds))` |
 
-이 과제로 확인한 것은 **잠금이 줄을 세워 주더라도, 여러 개를 잠글 때 사람마다 순서가 다르면 서로 상대의 열쇠를 기다리는 교착 상태가 생긴다는 점**,
-그리고 **모두 같은 순서(번호 순)로 잠그면 줄만 설 뿐 교착이 사라진다는 점**이다.
+이 과제를 하면서 **잠금이 줄을 세워 주더라도, 여러 개를 잠글 때 사람마다 순서가 다르면 서로 상대의 열쇠를 기다리는 교착 상태가 생긴다는 점**,
+그리고 **모두 같은 순서(번호 순)로 잠그면 줄만 설 뿐 교착이 사라진다는 점**을 새롭게 알게 되었다.
